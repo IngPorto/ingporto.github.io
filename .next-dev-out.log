@@ -1,0 +1,10 @@
+
+> ingporto-github-io@2.0.0 dev
+> next dev --turbopack
+
+   ▲ Next.js 15.5.29 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://172.31.48.1:3000
+
+ ✓ Starting...
+ ✓ Ready in 1880ms
