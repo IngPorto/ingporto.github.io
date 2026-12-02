@@ -105,7 +105,7 @@ Inspirado en el esquema `Ficha de dato + Ficha de sistema + Señal de avance` de
       - *2025–2026 Mercado Libre:* Mini-esquema de arquitectura `OAuth 2.0 / Istio + Envoy / Nginx`.
       - *2022–2025 Constructora Bolívar:* Ficha de producto `Bolívar Contigo PWA` + `Autodesk Bridge`.
       - *2021–2022 Corporación Telentum:* Ficha `Centro de I+D+i (11 prof.)` y arquitectura multi-cloud.
-      - *2019–2020 Coomunity / Tabica:* Preview de producto (`tabica_preview_1.png`, `coomunity_preview.png`).
+      - *2019–2020 Coomunity S.A.S.:* Ficha de software a la medida (requerimientos, web y móvil, datos). Tabica se muestra en Proyectos (PRJ-05), no en la trayectoria.
       - *2016–2018 Alcaldía de Cali (DATIC):* Fotografía documental real (`1540359113095.png` — Participación Ciudadana).
       - *2015 Urban Eyes (UAO / ACOFI):* Ficha de publicación académica.
   - **Panel Derecho (`col-span-7`, flujo vertical con hitos espaciados `min-h-[65vh]`):**
