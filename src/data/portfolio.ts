@@ -34,21 +34,22 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
       ],
     },
     {
-      slug: 'bolivar-contigo-aps',
+      slug: 'tabica-marketplace',
       code: 'PRJ-02',
-      title: 'Bolívar Contigo (PWA) & Puente Autodesk Platform Services',
-      sector: 'PROPTECH · CONSTRUCTORA BOLÍVAR',
-      year: '2022–2025',
+      title: 'Tabica · Marketplace de Alimentación Saludable',
+      sector: 'FOODTECH · CO-FOUNDER & CTO',
+      year: '2020',
       context:
-        'Los compradores de vivienda necesitaban autogestión posventa en móvil y los equipos de obra requerían reportar incidentes conectados a modelos de Autodesk sin exponer credenciales.',
+        'Comercios locales de comida saludable necesitaban un canal propio de pedidos y fidelización sin depender únicamente de agregadores con comisiones altas.',
       architecture:
-        'Evolución de Bolívar Contigo como Progressive Web App (pagos a plazos, documentos, mesa de servicio), flujos en Power Platform con Custom Workflow Activities en C# y backend puente hacia Autodesk Platform Services.',
+        'Marketplace web full-stack con catálogo, gestión de pedidos y sistema de moneda virtual para campañas de lealtad.',
       outcome:
-        'Unificación de experiencia posventa en cliente final y trazabilidad de incidentes de obra entre campo y sistemas internos.',
-      stack: ['TypeScript', 'PWA', 'C#', 'Power Platform', 'Autodesk APS', 'SQL'],
+        'Salió a producción. Lo construí como cofundador y CTO, desde Coomunity S.A.S.',
+      stack: ['React.js', 'Node.js', 'MongoDB', 'Linux'],
+      image: '/images/tabica-preview.png',
       links: [
-        { label: 'Bolívar Contigo', url: 'https://bolivarcontigo.com/' },
-        { label: 'Constructora Bolívar', url: 'https://www.constructorabolivar.com/' },
+        { label: 'Demo con datos de ejemplo', url: 'https://tabica-demo.web.app' },
+        { label: 'Código de la demo', url: 'https://github.com/IngPorto/tabica-sample-data' },
       ],
     },
     {
@@ -88,22 +89,21 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
       ],
     },
     {
-      slug: 'tabica-marketplace',
+      slug: 'bolivar-contigo-aps',
       code: 'PRJ-05',
-      title: 'Tabica · Marketplace de Alimentación Saludable',
-      sector: 'FOODTECH · CO-FOUNDER & CTO',
-      year: '2020',
+      title: 'Bolívar Contigo (PWA) & Puente Autodesk Platform Services',
+      sector: 'PROPTECH · CONSTRUCTORA BOLÍVAR',
+      year: '2022–2025',
       context:
-        'Comercios locales de comida saludable necesitaban un canal propio de pedidos y fidelización sin depender únicamente de agregadores con comisiones altas.',
+        'Los compradores de vivienda necesitaban autogestión posventa en móvil y los equipos de obra requerían reportar incidentes conectados a modelos de Autodesk sin exponer credenciales.',
       architecture:
-        'Marketplace web full-stack con catálogo, gestión de pedidos y sistema de moneda virtual para campañas de lealtad.',
+        'Evolución de Bolívar Contigo como Progressive Web App (pagos a plazos, documentos, mesa de servicio), flujos en Power Platform con Custom Workflow Activities en C# y backend puente hacia Autodesk Platform Services.',
       outcome:
-        'Salió a producción. Lo construí como cofundador y CTO, desde Coomunity S.A.S.',
-      stack: ['React.js', 'Node.js', 'MongoDB', 'Linux'],
-      image: '/images/tabica-preview.png',
+        'Unificación de experiencia posventa en cliente final y trazabilidad de incidentes de obra entre campo y sistemas internos.',
+      stack: ['TypeScript', 'PWA', 'C#', 'Power Platform', 'Autodesk APS', 'SQL'],
       links: [
-        { label: 'Demo con datos de ejemplo', url: 'https://tabica-demo.web.app' },
-        { label: 'Código de la demo', url: 'https://github.com/IngPorto/tabica-sample-data' },
+        { label: 'Bolívar Contigo', url: 'https://bolivarcontigo.com/' },
+        { label: 'Constructora Bolívar', url: 'https://www.constructorabolivar.com/' },
       ],
     },
     {
@@ -144,21 +144,22 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
       ],
     },
     {
-      slug: 'bolivar-contigo-aps',
+      slug: 'tabica-marketplace',
       code: 'PRJ-02',
-      title: 'Bolívar Contigo (PWA) & Autodesk APS Bridge',
-      sector: 'PROPTECH · CONSTRUCTORA BOLÍVAR',
-      year: '2022–2025',
+      title: 'Tabica · Healthy Food Marketplace & Loyalty Engine',
+      sector: 'FOODTECH · CO-FOUNDER & CTO',
+      year: '2020',
       context:
-        'Homebuyers needed mobile-first post-sales self-service while construction teams required incident reporting tied to Autodesk models without exposing API credentials.',
+        'Local healthy-food kitchens needed direct ordering and repeat-purchase incentives without prohibitive aggregator fees.',
       architecture:
-        'Progressive Web App upgrades for Bolívar Contigo (installments, docs, service desk), Microsoft Power Platform workflows with custom C# activities, and a secure Autodesk Platform Services bridge.',
+        'Full-stack web marketplace with catalog management, ordering flow, and virtual loyalty currency.',
       outcome:
-        'Unified customer self-service and traceable field incident management integrated with corporate systems.',
-      stack: ['TypeScript', 'PWA', 'C#', 'Power Platform', 'Autodesk APS', 'SQL'],
+        'Went to production. I built it as co-founder and CTO, out of Coomunity S.A.S.',
+      stack: ['React.js', 'Node.js', 'MongoDB', 'Linux'],
+      image: '/images/tabica-preview.png',
       links: [
-        { label: 'Bolívar Contigo', url: 'https://bolivarcontigo.com/' },
-        { label: 'Constructora Bolívar', url: 'https://www.constructorabolivar.com/' },
+        { label: 'Demo with sample data', url: 'https://tabica-demo.web.app' },
+        { label: 'Demo source code', url: 'https://github.com/IngPorto/tabica-sample-data' },
       ],
     },
     {
@@ -198,22 +199,21 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
       ],
     },
     {
-      slug: 'tabica-marketplace',
+      slug: 'bolivar-contigo-aps',
       code: 'PRJ-05',
-      title: 'Tabica · Healthy Food Marketplace & Loyalty Engine',
-      sector: 'FOODTECH · CO-FOUNDER & CTO',
-      year: '2020',
+      title: 'Bolívar Contigo (PWA) & Autodesk APS Bridge',
+      sector: 'PROPTECH · CONSTRUCTORA BOLÍVAR',
+      year: '2022–2025',
       context:
-        'Local healthy-food kitchens needed direct ordering and repeat-purchase incentives without prohibitive aggregator fees.',
+        'Homebuyers needed mobile-first post-sales self-service while construction teams required incident reporting tied to Autodesk models without exposing API credentials.',
       architecture:
-        'Full-stack web marketplace with catalog management, ordering flow, and virtual loyalty currency.',
+        'Progressive Web App upgrades for Bolívar Contigo (installments, docs, service desk), Microsoft Power Platform workflows with custom C# activities, and a secure Autodesk Platform Services bridge.',
       outcome:
-        'Went to production. I built it as co-founder and CTO, out of Coomunity S.A.S.',
-      stack: ['React.js', 'Node.js', 'MongoDB', 'Linux'],
-      image: '/images/tabica-preview.png',
+        'Unified customer self-service and traceable field incident management integrated with corporate systems.',
+      stack: ['TypeScript', 'PWA', 'C#', 'Power Platform', 'Autodesk APS', 'SQL'],
       links: [
-        { label: 'Demo with sample data', url: 'https://tabica-demo.web.app' },
-        { label: 'Demo source code', url: 'https://github.com/IngPorto/tabica-sample-data' },
+        { label: 'Bolívar Contigo', url: 'https://bolivarcontigo.com/' },
+        { label: 'Constructora Bolívar', url: 'https://www.constructorabolivar.com/' },
       ],
     },
     {
