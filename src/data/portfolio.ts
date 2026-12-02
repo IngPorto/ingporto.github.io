@@ -102,7 +102,8 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
       stack: ['React.js', 'Node.js', 'MongoDB', 'Linux'],
       image: '/images/tabica-preview.png',
       links: [
-        { label: 'Archivo / Demo (pendiente)', pending: true },
+        { label: 'Demo con datos de ejemplo', url: 'https://tabica-demo.web.app' },
+        { label: 'Código de la demo', url: 'https://github.com/IngPorto/tabica-sample-data' },
       ],
     },
     {
@@ -211,7 +212,8 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
       stack: ['React.js', 'Node.js', 'MongoDB', 'Linux'],
       image: '/images/tabica-preview.png',
       links: [
-        { label: 'Demo archive (pending)', pending: true },
+        { label: 'Demo with sample data', url: 'https://tabica-demo.web.app' },
+        { label: 'Demo source code', url: 'https://github.com/IngPorto/tabica-sample-data' },
       ],
     },
     {

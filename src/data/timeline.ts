@@ -172,9 +172,14 @@ export const TIMELINE_DATA: Record<Locale, TimelineItem[]> = {
       visualImage: '/images/tabica-preview.png',
       links: [
         {
-          label: 'Archivo de prensa / video demo de Tabica o Coomunity',
-          kind: 'PENDIENTE',
-          note: 'Pendiente: el dominio tabica.herokuapp.com está inactivo; agregar video o Wayback si lo conservas',
+          label: 'Demo de Tabica reconstruida con datos de ejemplo',
+          url: 'https://tabica-demo.web.app',
+          kind: 'PRODUCTO',
+        },
+        {
+          label: 'Código de la demo en GitHub',
+          url: 'https://github.com/IngPorto/tabica-sample-data',
+          kind: 'REPO',
         },
       ],
     },
@@ -390,9 +395,14 @@ export const TIMELINE_DATA: Record<Locale, TimelineItem[]> = {
       visualImage: '/images/tabica-preview.png',
       links: [
         {
-          label: 'Archived demo / press mention for Tabica',
-          kind: 'PENDIENTE',
-          note: 'Pending: former Heroku deployment is offline; add archive link if available',
+          label: 'Tabica demo rebuilt with sample data',
+          url: 'https://tabica-demo.web.app',
+          kind: 'PRODUCTO',
+        },
+        {
+          label: 'Demo source code on GitHub',
+          url: 'https://github.com/IngPorto/tabica-sample-data',
+          kind: 'REPO',
         },
       ],
     },
