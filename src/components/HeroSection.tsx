@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowDownRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { SITE_META, UI_COPY, type Locale } from '@/data/site';
+import PortraitParallax from './PortraitParallax';
 
 interface HeroSectionProps {
   locale: Locale;
@@ -110,11 +111,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
           <div className="lg:col-span-5">
             <figure className="border border-stone bg-sand p-3">
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-stone bg-cream">
-                <img
-                  src="/images/david-portrait.png"
-                  alt={copy.portraitAlt}
-                  className="h-full w-full object-cover object-center"
-                />
+                <PortraitParallax alt={copy.portraitAlt} />
               </div>
               <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
                 <span>DAVID PORTOCARRERO CAICEDO</span>

@@ -8,13 +8,15 @@
     "start": "npx serve out",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "check:copy": "node scripts/check-anti-slop.mjs"
+    "check:copy": "node scripts/check-anti-slop.mjs",
+    "depth": "img-auto-parallax-build precompute public/images/david-portrait.png"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
     "@formspree/react": "^3.0.0",
     "gray-matter": "^4.0.3",
+    "img-auto-parallax": "^0.3.2",
     "lucide-react": "^0.511.0",
     "next": "^15.3.2",
     "react": "^19.1.0",
@@ -32,6 +34,7 @@
     "@types/node": "^22.15.18",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
+    "img-auto-parallax-build": "^0.3.2",
     "tailwindcss": "^4.1.6",
     "typescript": "^5.8.3"
   }
