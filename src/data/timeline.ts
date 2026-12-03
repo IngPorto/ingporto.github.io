@@ -219,7 +219,7 @@ export const TIMELINE_DATA: Record<Locale, TimelineItem[]> = {
         'Publicación científica sobre plataforma de captura de variables ambientales y datos ciudadanos (movilidad, seguridad, bienestar) en Santiago de Cali.',
       achievements: [
         'Fui coautor del artículo "Plataforma para la gestión de información colectiva de ciudad Urban Eyes", presentado en ACOFI 2015.',
-        'Más adelante hice Nuque, mi proyecto de grado: un editor visual de microservicios basado en Google Blockly.',
+        'Más adelante hice Nuque, mi proyecto de grado de la maestría: un editor de bloques basado en Google Blockly para crear servicios web.',
       ],
       stack: ['JavaScript', 'Google Blockly', 'Sensores Ambientales', 'APIs REST'],
       visualKind: 'paper',
@@ -236,9 +236,9 @@ export const TIMELINE_DATA: Record<Locale, TimelineItem[]> = {
           kind: 'PAPER',
         },
         {
-          label: 'Repositorio Nuque Dashboard',
-          url: 'https://github.com/IngPorto/nuque-dashboard',
-          kind: 'REPO',
+          label: 'Nuque, mi proyecto de grado, reconstruido',
+          url: 'https://nuque-demo.web.app',
+          kind: 'PRODUCTO',
         },
       ],
     },
@@ -434,7 +434,7 @@ export const TIMELINE_DATA: Record<Locale, TimelineItem[]> = {
         'Published research on an urban collective information platform capturing environmental sensors and citizen reports in Cali.',
       achievements: [
         'Co-authored "Plataforma para la gestión de información colectiva de ciudad Urban Eyes" at ACOFI 2015.',
-        'Later built Nuque, my degree project: a visual microservice builder on top of Google Blockly.',
+        'Later built Nuque, my master’s degree project: a Google Blockly block editor for building web services.',
       ],
       stack: ['JavaScript', 'Google Blockly', 'Environmental Sensors', 'REST APIs'],
       visualKind: 'paper',
@@ -451,9 +451,9 @@ export const TIMELINE_DATA: Record<Locale, TimelineItem[]> = {
           kind: 'PAPER',
         },
         {
-          label: 'Nuque Dashboard Repository',
-          url: 'https://github.com/IngPorto/nuque-dashboard',
-          kind: 'REPO',
+          label: 'Nuque, my degree project, rebuilt',
+          url: 'https://nuque-demo.web.app',
+          kind: 'PRODUCTO',
         },
       ],
     },

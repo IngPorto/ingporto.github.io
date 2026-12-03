@@ -72,20 +72,21 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
     {
       slug: 'nuque-visual-microservices',
       code: 'PRJ-04',
-      title: 'Nuque · Lenguaje Visual para Microservicios',
-      sector: 'INVESTIGACIÓN & DEVTOOLS',
-      year: '2018–2020',
+      title: 'Nuque · Servicios web con bloques',
+      sector: 'INVESTIGACIÓN · MAESTRÍA EN INGENIERÍA DE SOFTWARE',
+      year: '2019 · 2026',
       context:
-        'Prototipar y desplegar microservicios pequeños suele exigir boilerplate repetitivo antes de validar la lógica de negocio.',
+        'Crear un servicio web exige aprender servidores, HTTP y despliegue, una curva que no se justifica para quien ya sabe lógica y tiene un proyecto pequeño.',
       architecture:
-        'Editor visual basado en Google Blockly que traduce bloques de lógica a microservicios desplegables mediante un backend dedicado.',
+        'Editor de bloques sobre Google Blockly que genera el manejador de un servicio estilo Express. En 2026 lo reconstruí sobre Firebase en plan gratuito: los servicios corren aislados en el navegador, con una ruta de 8 retos y un modo docente.',
       outcome:
-        'Proyecto de grado publicado en GitHub con arquitectura separada entre dashboard visual y motor de ejecución.',
-      stack: ['JavaScript', 'Google Blockly', 'Node.js', 'Microservicios'],
+        'Proyecto de grado de la maestría, evaluado con 5 participantes (todos completaron la tarea, ~17 min). La nueva versión responde a cada hallazgo de esa prueba.',
+      stack: ['TypeScript', 'Google Blockly', 'React', 'Firebase', 'Web Workers'],
       image: '/images/nuque-preview.png',
       links: [
-        { label: 'Repo nuque-dashboard', url: 'https://github.com/IngPorto/nuque-dashboard' },
-        { label: 'Repo nuque-backend', url: 'https://github.com/IngPorto/nuque-backend' },
+        { label: 'Demo en vivo', url: 'https://nuque-demo.web.app' },
+        { label: 'Código de la demo', url: 'https://github.com/IngPorto/nuque-sample-data' },
+        { label: 'Prototipo original (2019)', url: 'https://github.com/IngPorto/nuque-dashboard' },
       ],
     },
     {
@@ -182,20 +183,21 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
     {
       slug: 'nuque-visual-microservices',
       code: 'PRJ-04',
-      title: 'Nuque · Visual Programming for Microservices',
-      sector: 'RESEARCH & DEVTOOLS',
-      year: '2018–2020',
+      title: 'Nuque · Web Services with Blocks',
+      sector: 'RESEARCH · MASTER IN SOFTWARE ENGINEERING',
+      year: '2019 · 2026',
       context:
-        'Prototyping small microservices often requires repetitive scaffolding before validating domain logic.',
+        'Building a web service means learning servers, HTTP and deployment, a learning curve that is hard to justify for someone who knows logic and has a small project.',
       architecture:
-        'Google Blockly visual editor compiling logic blocks into deployable microservice endpoints through a separate execution backend.',
+        'Block editor on Google Blockly that generates an Express-style service handler. In 2026 I rebuilt it on Firebase’s free plan: services run isolated in the browser, with an 8-challenge path and a teacher mode.',
       outcome:
-        'Open-source degree project split across dashboard and backend repositories on GitHub.',
-      stack: ['JavaScript', 'Google Blockly', 'Node.js', 'Microservices'],
+        'Master’s degree project, evaluated with 5 participants (all completed the task, ~17 min). The new version responds to each finding from that test.',
+      stack: ['TypeScript', 'Google Blockly', 'React', 'Firebase', 'Web Workers'],
       image: '/images/nuque-preview.png',
       links: [
-        { label: 'nuque-dashboard repo', url: 'https://github.com/IngPorto/nuque-dashboard' },
-        { label: 'nuque-backend repo', url: 'https://github.com/IngPorto/nuque-backend' },
+        { label: 'Live demo', url: 'https://nuque-demo.web.app' },
+        { label: 'Demo source code', url: 'https://github.com/IngPorto/nuque-sample-data' },
+        { label: 'Original prototype (2019)', url: 'https://github.com/IngPorto/nuque-dashboard' },
       ],
     },
     {
