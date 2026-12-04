@@ -19,6 +19,8 @@ export interface BlogPostMeta {
   summary: string;
   readingTime: number;
   tags: string[];
+  /** Only true in the local draft preview (never in a build). */
+  draft?: boolean;
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -37,7 +39,32 @@ export function formatPostDate(iso: string, locale: Locale): string {
   }).format(d);
 }
 
-const BLOG_ROOT =path.join(process.cwd(), 'src', 'content', 'blog');
+const BLOG_ROOT = path.join(process.cwd(), 'src', 'content', 'blog');
+
+/**
+ * Draft preview for Personal Brand Studio (github.com/IngPorto/personal-brand-studio).
+ * PBS starts `next dev` with PBS_DRAFTS_DIR pointing at its drafts folder
+ * (<dir>/<slug>/borrador.<locale>.md) so a draft renders with the real blog
+ * styles. Only the dev server reads it, so `next build` can never include a
+ * draft; CI also checks that out/ has none.
+ */
+const DRAFTS_ROOT =
+  process.env.NODE_ENV === 'development' && process.env.PBS_DRAFTS_DIR ? path.resolve(process.env.PBS_DRAFTS_DIR) : null;
+const STUDIO_PREVIEW = DRAFTS_ROOT !== null;
+
+function draftPath(locale: Locale, slug: string): string | null {
+  if (!STUDIO_PREVIEW || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+  const file = path.join(DRAFTS_ROOT!, slug, `borrador.${locale}.md`);
+  return fs.existsSync(file) ? file : null;
+}
+
+function draftSlugs(locale: Locale): string[] {
+  if (!DRAFTS_ROOT || !fs.existsSync(DRAFTS_ROOT)) return [];
+  return fs
+    .readdirSync(DRAFTS_ROOT, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && draftPath(locale, d.name))
+    .map((d) => d.name);
+}
 
 function estimateReadingTime(text: string): number {
   const words = text.trim().split(/\s+/).length;
@@ -88,9 +115,16 @@ export function getAllPostMeta(locale: Locale): BlogPostMeta[] {
   if (!fs.existsSync(dir)) return [];
 
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md') || f.endsWith('.mdx'));
-  const posts = files.map((filename) => {
-    const slug = filename.replace(/\.(md|mdx)$/, '');
-    const raw = fs.readFileSync(path.join(dir, filename), 'utf8');
+  const sources = new Map<string, { file: string; draft: boolean }>();
+  for (const filename of files) {
+    sources.set(filename.replace(/\.(md|mdx)$/, ''), { file: path.join(dir, filename), draft: false });
+  }
+  for (const slug of draftSlugs(locale)) {
+    sources.set(slug, { file: draftPath(locale, slug)!, draft: true });
+  }
+
+  const posts = [...sources].map(([slug, source]) => {
+    const raw = fs.readFileSync(source.file, 'utf8');
     const { data, content } = matter(raw);
 
     return {
@@ -102,6 +136,7 @@ export function getAllPostMeta(locale: Locale): BlogPostMeta[] {
       summary: String(data.summary ?? ''),
       readingTime: Number(data.readingTime ?? estimateReadingTime(content)),
       tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+      ...(source.draft ? { draft: true } : {}),
     };
   });
 
@@ -111,7 +146,8 @@ export function getAllPostMeta(locale: Locale): BlogPostMeta[] {
 export async function getPostBySlug(locale: Locale, slug: string): Promise<BlogPost | null> {
   const mdPath = path.join(BLOG_ROOT, locale, `${slug}.md`);
   const mdxPath = path.join(BLOG_ROOT, locale, `${slug}.mdx`);
-  const target = fs.existsSync(mdPath) ? mdPath : fs.existsSync(mdxPath) ? mdxPath : null;
+  const draft = draftPath(locale, slug);
+  const target = draft ?? (fs.existsSync(mdPath) ? mdPath : fs.existsSync(mdxPath) ? mdxPath : null);
 
   if (!target) return null;
 
@@ -128,6 +164,7 @@ export async function getPostBySlug(locale: Locale, slug: string): Promise<BlogP
     summary: String(data.summary ?? ''),
     readingTime: Number(data.readingTime ?? estimateReadingTime(content)),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    ...(draft ? { draft: true } : {}),
     html,
   };
 }

@@ -4,3 +4,6 @@ node_modules/
 out/
 .env*
 next-env.d.ts
+
+# Draft preview started by Personal Brand Studio (separate distDir).
+.next-preview/

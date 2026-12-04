@@ -61,6 +61,15 @@ export default async function BlogPostPage({
           <span>{copy.backToBlog}</span>
         </Link>
 
+        {post.draft && (
+          <p
+            data-pbs-draft
+            className="mt-6 rounded-[4px] border border-pulse px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] text-pulse"
+          >
+            Borrador · vista previa de Personal Brand Studio
+          </p>
+        )}
+
         <header className="mt-8 border-b border-stone pb-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.08em] text-graphite">
             <span>{post.category}</span>

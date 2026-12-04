@@ -6,10 +6,11 @@ Sitio estático generado con **Next.js (App Router · `output: 'export'`)**, **T
 
 ```bash
 npm install
-npm run dev          # Servidor local con Turbopack
-npm run check:copy   # Auditoría automática Anti-IA-Slop y tokens visuales
-npm run typecheck    # Verificación estricta de TypeScript
-npm run build        # Genera la exportación estática en ./out
+npm run dev             # Servidor local con Turbopack
+npm run check:copy      # Auditoría automática Anti-IA-Slop y tokens visuales
+npm run typecheck       # Verificación estricta de TypeScript
+npm run article:check   # Valida los artículos del blog (también en CI)
+npm run build           # Genera la exportación estática en ./out
 ```
 
 ## Estructura clave
@@ -20,8 +21,17 @@ npm run build        # Genera la exportación estática en ./out
 - `src/content/blog/{es,en}/*.md`: Artículos del blog compilados con `unified` + `shiki`.
 - `src/components/SectionRailScrollbar.tsx`: Barra de scroll vertical indexada por sección (estilo SpaceXSI).
 - `src/components/ContactForm.tsx`: Formulario conectado a Formspree (`mrgookzq`) vía `@formspree/react`.
+- `scripts/article-check.mjs`: Validador de artículos (frontmatter, pares ES/EN, anclas, imágenes, métricas de legibilidad). Es una copia del de Personal Brand Studio, para que el CI de este sitio bloquee artículos que incumplan.
 - `docs/DESIGN_AND_ARCHITECTURE.md`: Decisiones de diseño, tokens, rúbrica anti-slop y arquitectura completa.
+
+## Cómo se escriben los artículos
+
+Los artículos y los posts de redes se escriben con **[Personal Brand Studio](https://github.com/IngPorto/personal-brand-studio)** (PBS), un proyecto aparte. Este repositorio solo guarda el resultado publicado.
+
+- **El método vive en PBS:** la guía editorial, las plantillas, los prompts y los subagentes, además de los borradores y el contexto personal.
+- **Al publicar,** PBS copia el artículo a `src/content/blog/{es,en}/<slug>.md` y sus imágenes a `public/images/<slug>/`.
+- **Vista previa de borradores:** PBS arranca `next dev` de este sitio con `PBS_DRAFTS_DIR=<carpeta de borradores>` y `NEXT_DIST_DIR=.next-preview`. Así un borrador se ve con los estilos reales del blog, con una franja de «Borrador». Solo funciona en desarrollo: `next build` nunca incluye borradores, y el CI falla si aparece uno en `out/`.
 
 ## Despliegue en GitHub Pages
 
-El workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) ejecuta `npm run check:copy`, `npm run typecheck`, `npm run build` y publica `./out` en GitHub Pages. Asegúrate de tener configurado **Settings -> Pages -> Source: GitHub Actions** en el repositorio.
+El workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) ejecuta `npm run check:copy`, `npm run typecheck`, `npm run article:check` y `npm run build`. Después comprueba que `./out` no contenga borradores, y lo publica en GitHub Pages. Asegúrate de tener configurado **Settings -> Pages -> Source: GitHub Actions** en el repositorio.

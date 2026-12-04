@@ -35,8 +35,18 @@ jobs:
           npm run check:copy
           npm run typecheck
 
+      - name: Validate blog posts (rules from Personal Brand Studio's article guide)
+        run: npm run article:check
+
       - name: Build static export
         run: npm run build
+
+      - name: Guard - draft previews never ship
+        run: |
+          if grep -rIl --include='*.html' 'data-pbs-draft' out/; then
+            echo "::error::out/ contains a draft preview from Personal Brand Studio"
+            exit 1
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

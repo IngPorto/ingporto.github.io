@@ -9,7 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "check:copy": "node scripts/check-anti-slop.mjs",
-    "depth": "img-auto-parallax-build precompute public/images/david-portrait.png"
+    "depth": "img-auto-parallax-build precompute public/images/david-portrait.png",
+    "article:check": "node scripts/article-check.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.5",
