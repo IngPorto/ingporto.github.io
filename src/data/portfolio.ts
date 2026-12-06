@@ -125,6 +125,22 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
         { label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/paper/PLATAFORMA-PARA-LA-GESTI%C3%93N-DE-INFORMACI%C3%93N-COLECTIVA-Solarte-Pe%C3%B1a/30aea796aee4ca62aac373e2a4d5658844a9f9ac' },
       ],
     },
+    {
+      slug: 'personal-brand-studio',
+      code: 'PRJ-07',
+      title: 'Personal Brand Studio · Marca personal con IA',
+      sector: 'PRODUCTO PROPIO · IA',
+      year: '2026',
+      context:
+        'Escribir con IA suele dar textos que suenan a cualquiera: sin hechos propios, sin criterio editorial y, a veces, con datos inventados. Construir marca personal termina siendo una tarea más que no cabe en la semana de un ingeniero.',
+      architecture:
+        'Una sola app en React y TypeScript con dos modos: en línea sobre Firebase en plan gratuito (cuenta de Google, datos aislados por persona y la IA de cada usuario con su propia API key, sin servidor) y en local con Claude Code por MCP. Cada artículo avanza en 11 pasos con criterios verificables, y la IA solo propone: la persona aprueba cada cambio.',
+      outcome:
+        'En producción desde diciembre de 2026, con artículos en español e inglés, posts para LinkedIn y X y un contexto personal en Markdown. Este blog es su sitio destino: PBS publica aquí y previsualiza los borradores con los estilos reales. 31 pruebas automáticas, incluido el aislamiento entre cuentas.',
+      stack: ['TypeScript', 'React', 'Firebase', 'Claude (MCP)', 'Vite'],
+      image: '/images/pbs-preview.png',
+      links: [{ label: 'Abrir la app', url: 'https://personal-brand-studio.web.app' }],
+    },
   ],
   en: [
     {
@@ -235,6 +251,22 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioProject[]> = {
         { label: 'ACOFI Paper', url: 'https://acofipapers.org/index.php/eiei/article/view/1170/1174' },
         { label: 'Semantic Scholar', url: 'https://www.semanticscholar.org/paper/PLATAFORMA-PARA-LA-GESTI%C3%93N-DE-INFORMACI%C3%93N-COLECTIVA-Solarte-Pe%C3%B1a/30aea796aee4ca62aac373e2a4d5658844a9f9ac' },
       ],
+    },
+    {
+      slug: 'personal-brand-studio',
+      code: 'PRJ-07',
+      title: 'Personal Brand Studio · Personal Branding with AI',
+      sector: 'OWN PRODUCT · AI',
+      year: '2026',
+      context:
+        'Writing with AI tends to produce text that sounds like anyone: no first-hand facts, no editorial judgment and, sometimes, made-up data. Building a personal brand ends up as one more task that does not fit in an engineer’s week.',
+      architecture:
+        'One React and TypeScript app with two modes: online on Firebase’s free plan (Google sign-in, data isolated per person and each user’s own AI with their own API key, no server) and local with Claude Code over MCP. Each article moves through 11 steps with verifiable criteria, and the AI only proposes: the person approves every change.',
+      outcome:
+        'In production since December 2026, with articles in Spanish and English, LinkedIn and X posts and a personal context in Markdown. This blog is its target site: PBS publishes here and previews drafts with the real styles. 31 automated tests, including isolation between accounts.',
+      stack: ['TypeScript', 'React', 'Firebase', 'Claude (MCP)', 'Vite'],
+      image: '/images/pbs-preview.png',
+      links: [{ label: 'Open the app', url: 'https://personal-brand-studio.web.app' }],
     },
   ],
 };
