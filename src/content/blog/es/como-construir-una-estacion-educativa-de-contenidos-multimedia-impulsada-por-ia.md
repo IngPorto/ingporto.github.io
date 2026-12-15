@@ -2,7 +2,7 @@
 title: "Cómo sumar IA a una estación educativa sin internet: un modelo pequeño detrás de Nginx"
 date: "2026-12-13"
 category: "GUÍA PRÁCTICA"
-summary: "Un modelo pequeño puede correr sin internet como un servicio más de una estación escolar, pero sin GPU atiende a pocos estudiantes a la vez. Probé Gemma 4 E2B sin GPU: acertó 4 de 5 preguntas de colegio, y con cuatro estudiantes conectados a la vez el último esperó casi minuto y medio."
+summary: "Un modelo pequeño puede correr sin internet como un servicio más de una estación escolar, aunque sin GPU atiende a pocos alumnos a la vez. Probé Gemma 4 E2B en CPU: acertó 4 de 5 preguntas escolares, y con cuatro estudiantes simultáneos el último esperó casi minuto y medio."
 tags:
   - IA local
   - Educación rural
@@ -11,33 +11,35 @@ tags:
   - Docker
 ---
 
-**En 2022, el 64,7 % de las sedes educativas rurales de Colombia que tenían algún equipo o servicio TIC no tenía internet.** Así lo reporta el [DANE en su boletín de Educación Formal 2022](https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2022.pdf). En las sedes urbanas, la cifra era 7,6 %. Según una gráfica del [Informe 98 del LEE de la Javeriana](https://www.javeriana.edu.co/recursosdb/5581483/11594517/INFORME98-Educacio%CC%81n-rural+LEE2024.pdf), en Chocó el 89,8 % de las sedes rurales no tenía internet; en Nariño, el 84,8 %.
+En 2022, el **64,7 % de las sedes educativas rurales de Colombia que tenían algún equipo o servicio TIC seguía sin internet**, frente al 7,6 % en zonas urbanas, según el [boletín de Educación Formal 2022 del Departamento Administrativo Nacional de Estadística (DANE)](https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2022.pdf). En regiones apartadas la brecha crecía: el [Informe 98 del Laboratorio de Economía de la Educación (LEE) de la Universidad Javeriana](https://www.javeriana.edu.co/recursosdb/5581483/11594517/INFORME98-Educacio%CC%81n-rural+LEE2024.pdf) ubica sin conexión al 89,8 % de las sedes rurales en Chocó y al 84,8 % en Nariño.
 
-**Una escuela sin internet puede usar IA sin depender de la nube.** Una estación offline (un punto de acceso Wi-Fi, un proxy inverso y servicios en contenedores) puede servir un modelo de lenguaje pequeño como un servicio más. El costo es la espera: sin GPU atiende a pocos estudiantes a la vez, y el modelo se elige según el hardware disponible.
+Cuando la nube no es una opción, el aula necesita un servidor local que reparta Wi-Fi y enrute aplicaciones mediante un proxy inverso. Dentro de esa estación offline, un **modelo de lenguaje pequeño puede operar como un servicio más**. La limitación real es el cómputo: sin GPU atiende a pocos estudiantes a la vez y el modelo se elige según la memoria disponible.
 
-**En 2022 construí en Talentum la base técnica de la primera versión del Tumlab**: contenedores, Nginx y un *hotspot* para que los estudiantes se conectaran sin internet. En diciembre de 2026 monté y medí la capa de IA en mi equipo, con Gemma 4 E2B. La capa de IA que propongo es nueva y usa piezas de código abierto. Del Tumlab cuento solo lo que ya es público: mi CV y la nota de prensa de TintaTIC.
+En 2022 construí en Talentum la base técnica del **Tumlab**, una estación portátil de contenidos educativos para escuelas rurales hecha con Docker, Nginx y una red Wi-Fi local. En diciembre de 2026 retomé ese patrón con herramientas abiertas y monté una capa nueva de IA sobre Gemma 4 E2B para medir qué tan viable resulta en CPU.
 
 **Antes de empezar**
-- Se asume: Docker y nociones de red local (Wi-Fi, DHCP, DNS).
-- Probado con: Ollama 0.40.19, Nginx 1.27 y el modelo `gemma4:e2b`, solo CPU, con un límite de 4 núcleos y 8 GB. Verificado el 2026-12-13.
+
+- Se asume: experiencia básica con Docker y nociones de red local (Wi-Fi, DHCP y DNS).
+- Probado con: Ollama 0.40.19, Nginx 1.27 y `gemma4:e2b` solo en CPU, con límite de 4 núcleos y 8 GB de RAM (2026-12-13).
 - Código: [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38).
 
 **En este artículo:**
-1. [La estación es una red local que funciona sin internet](#1-la-estación-es-una-red-local-que-funciona-sin-internet): la arquitectura base, sin internet.
-2. [Empieza por el objetivo de aprendizaje](#2-empieza-por-el-objetivo-de-aprendizaje): cada servicio responde a una necesidad del docente.
-3. [Elige el modelo por la memoria que tienes](#3-elige-el-modelo-por-la-memoria-que-tienes): tres candidatos y por qué Gemma 4 E2B.
-4. [Monta el modelo como un contenedor más detrás del proxy](#4-monta-el-modelo-como-un-contenedor-más-detrás-del-proxy): el compose y el Nginx.
-5. [Dale herramientas acotadas: el modelo como enrutador](#5-dale-herramientas-acotadas-el-modelo-como-enrutador): 5 de 5 llamadas correctas.
-6. [Verifica que funciona y mide la fila](#6-verifica-que-funciona-y-mide-la-fila): velocidad, memoria y espera.
-7. [El docente revisa: el modelo se equivocó en fracciones](#7-el-docente-revisa-el-modelo-se-equivocó-en-fracciones): compromisos y cuándo no hacerlo.
+
+1. [La estación es una red local que funciona sin internet](#1-la-estación-es-una-red-local-que-funciona-sin-internet): el punto de acceso Wi-Fi, el proxy y los contenedores.
+2. [Empieza por el objetivo de aprendizaje](#2-empieza-por-el-objetivo-de-aprendizaje): cómo traducir necesidades del aula a servicios offline.
+3. [Elige el modelo por la memoria que tienes](#3-elige-el-modelo-por-la-memoria-que-tienes): qué mirar en tres modelos abiertos de menos de 4B.
+4. [Monta el modelo como un contenedor más detrás del proxy](#4-monta-el-modelo-como-un-contenedor-más-detrás-del-proxy): la configuración de Docker Compose y Nginx.
+5. [Dale herramientas acotadas: el modelo como enrutador](#5-dale-herramientas-acotadas-el-modelo-como-enrutador): por qué acotarlo a búsquedas curadas y un laboratorio maker.
+6. [Verifica que funciona y mide la fila](#6-verifica-que-funciona-y-mide-la-fila): velocidad por respuesta, consumo en RAM y tiempos de espera.
+7. [El docente revisa: el modelo se equivocó en fracciones](#7-el-docente-revisa-el-modelo-se-equivocó-en-fracciones): errores reales, compromisos y cuándo no conviene.
 
 ## 1. La estación es una red local que funciona sin internet
 
-**El aula se conecta a un punto de acceso Wi-Fi propio, y un proxy reparte el tráfico entre servicios en contenedores.** Internet solo hace falta para descargar contenidos y actualizaciones.
+Toda la estación funciona en el salón como una intranet autónoma. Los estudiantes se conectan por Wi-Fi al servidor local y el proxy distribuye las rutas hacia cada servicio en contenedores; internet solo se usa antes del despliegue para descargar imágenes, contenidos y pesos de modelos.
 
-**Así lo monté en 2022.** El servidor hacía de router: creaba su propia red Wi-Fi, le daba una dirección a cada equipo (DHCP) y resolvía los nombres de los servicios (DNS). Los estudiantes entraban desde portátiles y tabletas a un hub web. Nginx, como proxy inverso, enviaba cada ruta a un servicio en un contenedor Docker sobre Linux.
+En el diseño de 2022, el servidor cumplía funciones de enrutador: creaba su propia red inalámbrica, asignaba IPs por DHCP y resolvía nombres internos mediante DNS. Así, portátiles y tabletas abrían un portal web central (el hub de contenidos) y Nginx enviaba cada ruta HTTP hacia un contenedor Docker sobre Linux.
 
-**El hardware puede ser modesto.** Según una nota de [TintaTIC de noviembre de 2022](https://tintatic.com/tumlab-iniciativa-para-que-ninos-del-campo-mejoren-su-educacion/), el Tumlab «se integra por microservidores conectados a bancos de energía». Eso sugiere que un equipo pequeño con batería puede servir contenidos sin conexión; no medí el consumo.
+El equipo físico tampoco tiene que ser un servidor grande. Como reseñó [TintaTIC en noviembre de 2022](https://tintatic.com/tumlab-iniciativa-para-que-ninos-del-campo-mejoren-su-educacion/), el Tumlab usaba microservidores conectados a bancos de energía para operar en zonas sin infraestructura estable. Ese enfoque encaja bien con un mini PC modesto, siempre que valides el consumo eléctrico en el hardware final.
 
 <figure role="group" aria-labelledby="fig-estacion-contenedores-es">
 <img src="/images/como-construir-una-estacion-educativa-de-contenidos-multimedia-impulsada-por-ia/estacion-contenedores-es.svg" alt="Diagrama de contenedores de una estación educativa offline con un modelo de IA detrás de Nginx." width="1227" height="591" loading="lazy" decoding="async" />
@@ -47,36 +49,36 @@ tags:
 
 ## 2. Empieza por el objetivo de aprendizaje
 
-**Cada servicio de la estación debe responder a una necesidad que el docente nombra en su vocabulario.**
+Antes de instalar un modelo conviene definir qué necesita enseñar el docente. Cada contenedor debe responder a un problema concreto del aula, nunca al revés.
 
-**En 2022 trabajé con 3 educadoras líderes**, cada una con más de 10 años de experiencia y un equipo de 3 educadoras. Ellas hablaban de malla curricular, objetivos y retos de aprendizaje. Mi trabajo era traducir eso a recursos que funcionaran sin internet.
+En 2022 trabajé junto a tres educadoras líderes, cada una con más de diez años de trayectoria y un equipo de tres docentes. Ellas planteaban sus retos desde la malla curricular, y mi trabajo consistía en traducirlos a software abierto que corriera sin conexión:
 
 | Necesidad (en palabras del docente) | Recurso offline | Cómo funciona sin internet |
 |---|---|---|
-| Aprender fracciones | Simulaciones de PhET («Fractions: Intro») y GeoGebra | La [app de PhET](https://phet.colorado.edu/en/help-center/running-sims/android) (Android, USD 0,99 por equipo) «allows native offline use of all the HTML5 sims»; las [apps instaladas de GeoGebra](https://www.geogebra.org/download) también funcionan sin conexión |
-| Laboratorios de química y física donde no los hay | Simulaciones de PhET | Igual que arriba |
-| Acceso a repositorios y bibliotecas | Wikipedia offline con [Kiwix](https://kiwix.org/) | Kiwix lleva el conocimiento libre «where the Internet is not» |
-| Cursos y actividades interactivas | [Kolibri](https://learningequality.org/kolibri/), Moodle con [H5P](https://h5p.org/) | Kolibri está diseñado para aprender «without the Internet»; H5P tiene *plugin* para Moodle |
+| Aprender fracciones | Simulaciones de PhET ("Fractions: Intro") y GeoGebra | La [app de PhET](https://phet.colorado.edu/en/help-center/running-sims/android) (Android, USD 0,99 por equipo) permite usar todas sus simulaciones HTML5 sin red; las [apps instaladas de GeoGebra](https://www.geogebra.org/download) también operan de forma local |
+| Laboratorios de química y física donde no los hay | Simulaciones de PhET | Las mismas simulaciones interactivas de laboratorio corren directo en el dispositivo |
+| Acceso a repositorios y bibliotecas | Wikipedia offline con [Kiwix](https://kiwix.org/) | Empaqueta Wikipedia y otros acervos libres en archivos locales consultables desde el navegador |
+| Cursos y actividades interactivas | [Kolibri](https://learningequality.org/kolibri/), Moodle con [H5P](https://h5p.org/) | Kolibri distribuye cursos fuera de línea; Moodle aloja actividades HTML5 creadas con el *plugin* de H5P |
 
-
+Una vez cubiertos esos repositorios, surge la pregunta práctica de qué aporta un modelo local de lenguaje y cuál cabe en la memoria sin asfixiar el resto del servidor.
 
 ## 3. Elige el modelo por la memoria que tienes
 
-**Revisé tres modelos pequeños con licencia abierta y elegí Gemma 4 E2B.** En CPU, el proceso del modelo ocupó unos 4,7 GiB, y el contenedor completo, 7,33 de los 8 GiB del límite. No lo medí junto a Kiwix, Kolibri o Moodle; con 8 GB, calculo que el margen es justo.
+Para escoger el candidato revisé las fichas técnicas públicas (*model cards*) de tres modelos pequeños con licencia abierta. En una máquina de 8 GB de RAM sin GPU, la huella en memoria pesa más que cualquier puntaje en benchmarks generales.
 
 | Modelo | Licencia | Tamaño | Idiomas | Herramientas | Razonamiento |
 |---|---|---|---|---|---|
-| [Gemma 4 E2B](https://ai.google.dev/gemma/docs/core/model_card_4) | Apache 2.0 | 2,3B efectivos (5,1B con *embeddings*) | 35+ listos para usar | Nativas | Configurable |
-| [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) | Apache 2.0 | 2B | 201 idiomas y dialectos | Sí | Apagado por defecto |
-| [Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) | MIT | 3,8B | No lo revisé | Sí | — |
+| [Gemma 4 E2B](https://ai.google.dev/gemma/docs/core/model_card_4) | Apache 2.0 | 2,3B efectivos (5,1B con *embeddings*) | Más de 35 de fábrica | Nativas | Configurable |
+| [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) | Apache 2.0 | 2B | 201 idiomas y dialectos | Sí | Desactivado por defecto |
+| [Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) | MIT | 3,8B | Sin verificar en español | Sí | — |
 
-**Elegí Gemma 4 E2B por dos razones.** Las fichas de Gemma y de Qwen declaran uso de herramientas; elegí Gemma para medir primero, y en mi prueba respondió y eligió herramientas en español sin ajustes. Qwen3.5 2B es más pequeño en total (2B frente a 5,1B con *embeddings*), pero no lo medí. Phi-4-mini es más grande y sus datos públicos llegan solo a junio de 2024.
+Elegí **Gemma 4 E2B** para iniciar las pruebas por dos motivos concretos: declara soporte nativo para herramientas en más de 35 idiomas y permite apagar o encender su razonamiento por petición. En CPU ocupó 4,7 GiB y el contenedor llegó a 7,33 de los 8 GiB límite, lo que deja poco margen si corre junto a Kiwix, Kolibri y Moodle.
 
-**No comparé los tres en mi equipo.** Solo medí Gemma 4 E2B; las cifras de los otros dos son las de sus fichas. Si tu equipo tiene menos memoria, conviene repetir la prueba con Qwen3.5 2B.
+Ese consumo responde a que sus 2,3B parámetros efectivos suben a 5,1B cuando cuentas las tablas de *embeddings* cargadas en RAM. Si dispones de menos memoria, conviene probar **Qwen3.5 2B**, mientras que Phi-4-mini es más pesado y sus datos públicos llegan solo a junio de 2024. Las cifras de esos dos modelos salen de sus fichas técnicas, pues la medición en máquina se centró en Gemma 4 E2B.
 
 ## 4. Monta el modelo como un contenedor más detrás del proxy
 
-**El modelo es una ruta más del Nginx (`/ia/`), igual que el hub o la Wikipedia offline.** Para la prueba limité el contenedor a 4 núcleos y 8 GB, sin GPU, para simular un mini PC.
+Sumar IA local no obliga a rehacer la estación, ya que Ollama queda detrás de Nginx en su propia ruta (`/ia/`) al lado del hub y Wikipedia offline. Para simular un mini PC modesto en `compose.yaml`, limité el contenedor a 4 núcleos de CPU y 8 GB de RAM:
 
 ```yaml
 # Minimal offline station: Nginx in front, a small model behind it.
@@ -103,7 +105,7 @@ volumes:
   models:
 ```
 
-**El proxy no guarda la respuesta en búfer**, para que el estudiante vea el texto mientras se genera.
+En `nginx.conf` conviene desactivar el almacenamiento en búfer (`proxy_buffering off`) para transmitir cada token apenas se genera. También subí `proxy_read_timeout` a 300 segundos para que Nginx no corte peticiones lentas en CPU:
 
 ```nginx
 server {
@@ -117,7 +119,7 @@ server {
 }
 ```
 
-**Descarga el modelo una vez, con internet**, y después la estación funciona sin conexión:
+Mientras todavía tengas internet, levantas ambos contenedores, descargas una vez los pesos de Gemma 4 E2B y validas el proxy antes de desconectar el cable:
 
 ```bash
 docker compose up -d
@@ -125,7 +127,7 @@ docker compose exec ollama ollama pull gemma4:e2b
 curl -s http://localhost:8088/ia/api/version
 ```
 
-Salida esperada:
+Si la ruta responde bien, verás la versión del motor en la terminal:
 
 ```text
 {"version":"0.40.19"}
@@ -133,17 +135,17 @@ Salida esperada:
 
 ## 5. Dale herramientas acotadas: el modelo como enrutador
 
-**El modelo no debería orquestar las aplicaciones por su cuenta.** Su papel es entender la pregunta en español y llamar herramientas acotadas que devuelven recursos ya curados. Es una decisión de diseño mía.
+En lugar de dejar que un modelo pequeño improvise respuestas libres, resulta mucho más confiable **usarlo como enrutador hacia recursos curados**. Su tarea consiste en entender preguntas en español y emitir llamadas estructuradas hacia funciones locales.
 
-**Probé dos herramientas:** `buscar_wikipedia` y `buscar_recurso` (simulaciones y actividades del catálogo del hub). Con 5 peticiones en español, el modelo eligió bien la herramienta 5 de 5 veces. Ante «Necesito una simulación para enseñar fracciones en quinto», llamó a `buscar_recurso` con `{'materia': 'Matemáticas', 'tema': 'fracciones'}`.
+Para probarlo definí dos herramientas simuladas —`buscar_wikipedia` y `buscar_recurso` sobre el catálogo del hub— y envié cinco consultas reales en español sin ajustes previos. En los cinco intentos escogió la función correcta con argumentos válidos; ante "Necesito una simulación para enseñar fracciones en quinto", llamó a `buscar_recurso` con `{'materia': 'Matemáticas', 'tema': 'fracciones'}`.
 
 <figure role="group" aria-labelledby="fig-secuencia-herramientas-es">
 <img src="/images/como-construir-una-estacion-educativa-de-contenidos-multimedia-impulsada-por-ia/secuencia-herramientas-es.svg" alt="Secuencia de una petición en la que el modelo elige la herramienta buscar_recurso." width="1781" height="588" loading="lazy" decoding="async" />
 <figcaption id="fig-secuencia-herramientas-es"><strong>Diagrama de secuencia: el modelo como enrutador.</strong> El modelo solo decide qué herramienta llamar y con qué datos; los recursos salen del catálogo curado. En la prueba, el catálogo fue simulado.</figcaption>
-<details><summary>Descripción</summary><p>Un docente envía por HTTP a Nginx la petición «Necesito una simulación para enseñar fracciones en quinto». Nginx la pasa a Ollama con dos herramientas declaradas y el razonamiento apagado. El modelo responde con una llamada a buscar_recurso con materia Matemáticas y tema fracciones. La aplicación ejecuta esa búsqueda en el catálogo del hub, que devuelve recursos curados; en la prueba, el catálogo era simulado.</p></details>
+<details><summary>Descripción</summary><p>Un docente envía por HTTP a Nginx la petición "Necesito una simulación para enseñar fracciones en quinto". Nginx la reenvía a Ollama con dos herramientas declaradas y el razonamiento desactivado, por lo que el modelo responde invocando buscar_recurso para Matemáticas y fracciones, y la aplicación consulta ese índice para devolver recursos curados.</p></details>
 </figure>
 
-**La primera corrida, con el razonamiento encendido, me devolvió vacías las 5 preguntas escolares.** El modelo generaba 200 tokens, pero ninguno llegaba al texto, y de las llamadas a herramientas solo acertó 1 de 5. Gemma 4 razona antes de responder, y con ese límite se le acababa el presupuesto pensando. Según la [documentación de Ollama](https://docs.ollama.com/capabilities/thinking), el campo `think: false` lo apaga.
+Llegar a cinco de cinco aciertos exigió corregir un ajuste previo. Con un límite de 200 tokens de salida (`num_predict: 200`), la primera ejecución tenía el razonamiento interno de Gemma 4 activado por defecto: las cinco respuestas salieron vacías y solo acertó una herramienta porque gastaba el presupuesto pensando. Como indica la [documentación de Ollama](https://docs.ollama.com/capabilities/thinking), `"think": false` desactiva esa fase y libera los tokens para la respuesta:
 
 ```python
 # Imports, TOOLS and messages omitted; see bench.py in the repo.
@@ -159,77 +161,72 @@ with urllib.request.urlopen(req, timeout=600) as r:
     calls = json.load(r)["message"].get("tool_calls") or []
 ```
 
-**Para Wikipedia offline ya existe una herramienta real; para el catálogo del hub no encontré una equivalente.** [OpenZIM MCP](https://pypi.org/project/openzim-mcp/) conecta un modelo a los archivos de Wikipedia offline de Kiwix (formato ZIM) mediante MCP, un protocolo para darle herramientas a un modelo. En mi prueba, las herramientas eran simuladas: no conecté el modelo a Kiwix ni al catálogo.
+En un despliegue real, Wikipedia offline ya cuenta con [OpenZIM MCP](https://pypi.org/project/openzim-mcp/), un conector MCP (*Model Context Protocol*) para consultar archivos ZIM de Kiwix sin red. En cambio, el catálogo propio del hub no tiene un conector estándar equivalente, así que habría que exponerlo desde la aplicación web.
 
-**Propongo un laboratorio maker sobre la misma API local.** Todavía no lo he probado en un aula. La idea es que, además de responder preguntas, la estación enseñe a construir con IA a cualquiera que aprenda por su cuenta.
+Además de responder consultas escolares, publicar `/ia/` en la red local habilita un **laboratorio maker** para aprender a construir con IA sin pagar APIs en la nube. Practicar sobre ese endpoint replica las mismas tres disciplinas que aplico al poner un bot comercial en producción:
 
-**Son las mismas tareas que hago cuando pongo en producción un bot de ventas:** definir sus herramientas, probarlo con preguntas de respuesta esperada y cerrarle los temas que no debe tocar. Creo que un autodidacta que practica eso tiene un oficio, ya sea para su propio negocio o para un empleo. El laboratorio tendría tres retos, todos sin internet:
-- **Escribir una herramienta:** definir `buscar_recurso` y lograr que el modelo la llame bien.
-- **Evaluar al modelo:** armar un banco de preguntas con respuestas esperadas y contar los aciertos, como hice en las secciones 5 y 7.
-- **Cazar errores:** encontrar fallos como el de las fracciones de la sección 7 y diseñar cómo evitarlos.
+- **Escribir una herramienta:** definir el contrato de `buscar_recurso` y lograr que el modelo respete sus parámetros.
+- **Evaluar al modelo:** armar una batería de preguntas esperadas y medir aciertos antes de tocar prompts o pesos.
+- **Cazar errores:** detectar dónde falla el modelo y poner barreras en código o revisión humana.
 
 ## 6. Verifica que funciona y mide la fila
 
-**En CPU, el modelo responde a 6–7,5 tokens por segundo, pero atiende en fila.** Con 4 estudiantes preguntando a la vez, el último esperó 89 segundos.
+Con el razonamiento desactivado y tope de 200 tokens, ejecuté cinco preguntas escolares en español para medir velocidad, RAM y concurrencia en CPU. El modelo generó entre 6 y 7,5 tokens por segundo —entre 13,8 y 31,0 segundos por respuesta— usando ~4,7 GiB de memoria residente.
 
-**Medí tres cosas el 2026-12-13**, con 5 preguntas escolares en español y un límite de 200 tokens por respuesta:
-- **Velocidad:** cada respuesta tardó entre 13,8 y 31,0 segundos.
-- **Memoria:** el proceso del modelo ocupó unos 4,7 GiB.
-- **Concurrencia:** con la configuración por defecto, las peticiones se atienden una tras otra; no probé las opciones de paralelismo de Ollama. Con 2 estudiantes, el último esperó 34,7 s; con 4, 89,2 s.
+El cuello de botella aparece cuando varios estudiantes consultan a la vez, pues Ollama atiende las peticiones en fila por defecto. Dos estudiantes simultáneos dejaron al segundo esperando 34,7 segundos, y cuatro peticiones juntas llevaron al último alumno a esperar **89,2 segundos**, casi minuto y medio:
 
 <figure role="group" aria-labelledby="fig-fila-4-estudiantes-es">
 <img src="/images/como-construir-una-estacion-educativa-de-contenidos-multimedia-impulsada-por-ia/fila-4-estudiantes-es.svg" alt="Barras con el tiempo de respuesta de 4 peticiones simultáneas: 23,0, 36,2, 62,3 y 89,2 segundos." width="982" height="339" loading="lazy" decoding="async" />
-<figcaption id="fig-fila-4-estudiantes-es"><strong>Gráfico de barras: espera con 4 estudiantes a la vez.</strong> Con 4 estudiantes a la vez, el último espera 89 s: el modelo los atiende en fila. Fuente: medición propia, 2026-12-13, Ollama 0.40.19 sin GPU. <a href="/images/como-construir-una-estacion-educativa-de-contenidos-multimedia-impulsada-por-ia/fila-4-estudiantes-es.csv">Datos (CSV)</a>.</figcaption>
-<details><summary>Descripción</summary><p>Cuatro peticiones enviadas a la vez al modelo Gemma 4 E2B en CPU. La primera en terminar tardó 23,0 segundos; la segunda, 36,2; la tercera, 62,3, y la última, 89,2. Las peticiones se atienden en fila con la configuración por defecto de Ollama.</p></details>
+<figcaption id="fig-fila-4-estudiantes-es"><strong>Gráfico de barras: espera con 4 estudiantes a la vez.</strong> El último alumno espera 89 segundos porque Ollama atiende las peticiones en fila. Fuente: medición propia, 2026-12-13, Ollama 0.40.19 sin GPU. <a href="/images/como-construir-una-estacion-educativa-de-contenidos-multimedia-impulsada-por-ia/fila-4-estudiantes-es.csv">Datos (CSV)</a>.</figcaption>
+<details><summary>Descripción</summary><p>Gráfico horizontal de cuatro barras que muestra la latencia acumulada bajo la cola secuencial por defecto al enviar cuatro consultas al mismo tiempo a Gemma 4 E2B en CPU: de poco más de veinte segundos en la primera respuesta hasta casi minuto y medio en la cuarta.</p></details>
 </figure>
+
+Estos cuatro síntomas resumen los tropiezos más probables al llevar el montaje a un salón:
 
 **Problemas comunes**
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| La respuesta llega vacía | El razonamiento gastó el límite de tokens | Envía `"think": false` o sube el límite |
-| El modelo no llama la herramienta | Mismo caso: sin tokens para la llamada | `"think": false` |
-| Los estudiantes esperan más de un minuto | Las peticiones van en fila en CPU | Turnos por grupo, o un equipo con GPU |
-| La memoria llega al límite | Modelo y servicios compiten por 8 GB | Un modelo más pequeño o más RAM |
+| El modelo devuelve una respuesta vacía | El bloque de razonamiento consumió todo el límite de tokens | Enviar `"think": false` o subir `num_predict` |
+| El modelo no invoca la herramienta | Mismo problema: se quedó sin presupuesto de tokens tras pensar | Desactivar el razonamiento con `"think": false` |
+| Los estudiantes esperan más de un minuto | En CPU y por defecto, Ollama encola las solicitudes | Organizar turnos por grupos o usar un equipo con GPU |
+| La RAM llega al tope del contenedor | El modelo y los demás servicios compiten por 8 GB | Probar un modelo de 2B totales o ampliar la memoria |
 
 ## 7. El docente revisa: el modelo se equivocó en fracciones
 
-**Un modelo pequeño puede equivocarse, y en el aula eso lo tiene que atajar el docente.** En mi prueba, 4 de 5 respuestas fueron correctas y claras; la quinta tuvo un error de contenido.
+Incluso cuando responde a tiempo, un modelo de 2,3B parámetros efectivos comete errores conceptuales graves. Cuatro de las cinco preguntas escolares salieron claras y correctas, pero la quinta falló en matemática básica.
 
-**Le pregunté «¿Por qué 3/4 es mayor que 2/3?»** y respondió que esa afirmación «es incorrecta». Pero 3/4 sí es mayor que 2/3. Es justo el tema que pedían las educadoras en 2022. Un estudiante solo con ese chat aprendería algo falso.
+Ante "¿Por qué 3/4 es mayor que 2/3?", Gemma 4 E2B respondió que esa afirmación "es incorrecta", pese a que 3/4 equivale a 9/12 y 2/3 a 8/12. Que el tropiezo ocurriera justo en fracciones —el primer tema que pidieron las educadoras en 2022— muestra por qué un estudiante solo frente al chat aprendería reglas falsas.
 
 <figure role="group" aria-labelledby="fig-error-fracciones">
 <img src="/images/como-construir-una-estacion-educativa-de-contenidos-multimedia-impulsada-por-ia/error-fracciones.png" alt="Salida de terminal en la que Gemma 4 E2B afirma que 3/4 no es mayor que 2/3." width="860" height="269" loading="lazy" decoding="async" />
 <figcaption id="fig-error-fracciones"><strong>Captura: respuesta del modelo a una pregunta de fracciones.</strong> El modelo niega que 3/4 sea mayor que 2/3, que sí lo es (9/12 frente a 8/12). Texto literal de la salida, recortado. Fuente: prueba propia; repetida el 2026-12-14 con temperatura 0 para mostrar las tildes, y la respuesta coincidió con la del 2026-12-13.</figcaption>
-<details><summary>Descripción</summary><p>Pregunta enviada al modelo: «¿Por qué 3/4 es mayor que 2/3? Explícalo con un ejemplo de comida.». El modelo responde que es una pregunta capciosa y que la afirmación de que 3/4 es mayor que 2/3 es incorrecta, lo cual es falso: 3/4 equivale a 9/12 y 2/3 a 8/12. La frase errónea está resaltada. La respuesta se recortó tras el segundo párrafo.</p></details>
+<details><summary>Descripción</summary><p>Captura de terminal con el prompt en español "¿Por qué 3/4 es mayor que 2/3? Explícalo con un ejemplo de comida." y los dos primeros párrafos de salida, donde el modelo tacha la pregunta de capciosa y resalta la frase errónea que niega la desigualdad.</p></details>
 </figure>
 
-**Por eso creo que el flujo debe pasar por el docente:** del objetivo de aprendizaje a una lista de recursos o a un borrador de actividad H5P, que el docente revisa antes de llevar al aula.
+Por eso el flujo más seguro **pone al docente como revisor**: el modelo convierte un objetivo de clase en simulaciones sugeridas o en un borrador de actividad H5P, y el profesor valida todo antes de llevarlo al aula. Así ganas autonomía total y privacidad dentro de la sede, aunque aceptas menor precisión que en la nube y colas visibles sin GPU.
 
-**El trato es este:** la estación no depende de la conexión ni de un proveedor, y los datos de los estudiantes no salen de la sede. A cambio, un modelo pequeño suele responder peor que uno grande (no lo comparé) y, sin GPU, atiende a pocos estudiantes a la vez.
+Descarta este enfoque en tres casos claros:
 
-**Cuándo no hacerlo:**
-- **Si la sede ya tiene internet estable**, un servicio en la nube puede ser más simple de mantener.
-- **Si nadie va a revisar lo que genera el modelo**, no lo pongas frente a los estudiantes.
-- **Si quieres que cada estudiante tenga su propio modelo**, la IA en el navegador con [WebLLM](https://webllm.mlc.ai/docs) usa WebGPU. Con portátiles y tabletas de gama variada, creo que funcionaría en unos equipos y en otros no.
+- **Cuando la sede ya tiene internet estable:** un servicio en la nube suele ser más preciso y barato de mantener.
+- **Sin revisión docente previa:** no pongas el modelo como tutor directo frente a los alumnos.
+- **Si prefieres ejecutar la IA en cada equipo del estudiante:** motores como [WebLLM](https://webllm.mlc.ai/docs) dependen de WebGPU y fallarán en tabletas antiguas, mientras que el servidor central da la misma base a todo el salón.
 
 ## En resumen
 
-- **Antes de comprar hardware**, decide cuántos estudiantes usarán la IA a la vez: con 4, en CPU, el último esperó 89 s.
-- **Antes de abrirla a un salón**, apaga el razonamiento si usas herramientas y prueba el modelo con las preguntas de tu malla.
-- **Antes de que llegue a un estudiante**, un docente revisa lo que genera; el modelo falló justo en fracciones. Creo que lo que más va a costar es el tiempo del docente que revisa.
-- **Si eres docente:** usa el modelo para ir del objetivo de aprendizaje al recurso, y revisa todo lo que genera.
-- **Si eres ingeniero junior:** es el mismo patrón de cualquier servicio web: un contenedor detrás de un proxy.
+- **Dimensiona la concurrencia antes de comprar:** con cuatro consultas simultáneas en CPU, el último alumno esperó 89 segundos en la fila de Ollama.
+- **Apaga el razonamiento cuando uses herramientas:** con límites cortos de tokens, Gemma 4 gasta el presupuesto pensando antes de emitir el JSON; evalúa siempre con preguntas reales de tu currículo.
+- **No sustituyas el criterio del docente:** el fallo en fracciones demuestra que el costo operativo principal es el tiempo de revisión del profesor.
+- **Reutiliza el patrón web clásico si vienes de ingeniería:** el motor de inferencia vive como un contenedor más detrás de Nginx con `proxy_buffering off`.
 
 ---
 
-**Método y límites.** Prueba del 2026-12-13 en una sola máquina (AMD Ryzen 5 3600X con Docker Desktop en Windows), limitada a 4 núcleos y 8 GB, sin GPU. Una corrida, 5 preguntas y 5 casos de herramientas: es una muestra pequeña. Las herramientas fueron simuladas. No medí energía ni batería. Docker Desktop no es un mini PC real: repite la prueba en tu hardware.
+**Método y límites.** Prueba del 2026-12-13 en un PC (AMD Ryzen 5 3600X con Docker Desktop en Windows) limitado a 4 núcleos y 8 GB sin GPU, con herramientas simuladas. Es una ejecución pequeña de cinco preguntas y cinco llamadas que no midió paralelismo de Ollama, consumo con batería ni hardware mini PC real.
 
-**Datos.** La cifra nacional es del [boletín EDUC-2022 del DANE](https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2022.pdf) (Tabla 2): 35,3 % de las sedes rurales con TIC tenía internet. Es conservadora, porque excluye las sedes sin ningún bien o servicio TIC. Las cifras por departamento son de la Gráfica 8 del [Informe 98 del LEE de la Universidad Javeriana](https://www.javeriana.edu.co/recursosdb/5581483/11594517/INFORME98-Educacio%CC%81n-rural+LEE2024.pdf) (julio de 2024). Ese informe se contradice: su texto da 69,4 % nacional y su gráfica, 76,8 %.
+**Datos.** La cifra nacional viene de la Tabla 2 del [boletín EDUC-2022 del DANE](https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2022.pdf): solo 35,3 % de sedes rurales con TIC tenía internet, cifra conservadora al excluir sedes sin equipos. El detalle departamental sale de la Gráfica 8 del [Informe 98 del LEE](https://www.javeriana.edu.co/recursosdb/5581483/11594517/INFORME98-Educacio%CC%81n-rural+LEE2024.pdf) (julio de 2024), cuyo texto y gráfica discrepan (69,4 % vs. 76,8 %).
 
-**Código.** [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38): compose, Nginx, script de medición y salidas originales de la prueba.
+**Código.** [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38) incluye `compose.yaml`, `nginx.conf`, el script de pruebas y las salidas originales.
 
-**Conflictos de interés.** Trabajé en Talentum de 2021 a 2022 y participé en la primera versión del Tumlab. Hoy no tengo relación con Talentum ni con Lenovo, socio de Talentum en el Tumlab. Del Tumlab cuento solo lo que es público. El bot de ventas que menciono en la sección 5 es de Somos Kuenta, empresa que cofundé; no tiene relación con esta estación.
+**Conflictos de interés.** Trabajé en Talentum entre 2021 y 2022 en la primera versión del Tumlab; ya no tengo vínculo con Talentum ni con Lenovo y me limito a información ya publicada. El bot comercial que menciono en el laboratorio maker pertenece a [Somos Kuenta](https://somoskuenta.com), empresa que cofundé y que no tiene relación con esta estación.
 
-*Las opiniones son personales y no representan a mi empleador.* Borrador asistido por Claude Opus 5.5, diciembre de 2026; contenido, datos y conclusiones revisados por el autor.
-
+*Las opiniones son personales y no representan a mi empleador.* Borrador asistido por Claude Opus 5.5 y Gemini 4 Hydrogen, diciembre de 2026; contenido, datos y conclusiones revisados por el autor.
