@@ -88,6 +88,10 @@ export const UI_COPY: Record<
       viewAll: string;
       backToBlog: string;
       minRead: string;
+      /** Sticky index rail and the floating button (articles with an index). */
+      onThisPage: string;
+      backToIndex: string;
+      readingProgress: string;
     };
     contact: {
       eyebrow: string;
@@ -191,6 +195,9 @@ export const UI_COPY: Record<
       viewAll: 'Ver todas',
       backToBlog: 'Volver al blog',
       minRead: 'min',
+      onThisPage: 'En este artículo',
+      backToIndex: 'Índice',
+      readingProgress: 'Progreso de lectura',
     },
     contact: {
       eyebrow: 'CONTACTO',
@@ -293,6 +300,9 @@ export const UI_COPY: Record<
       viewAll: 'All posts',
       backToBlog: 'Back to blog',
       minRead: 'min',
+      onThisPage: 'On this page',
+      backToIndex: 'Contents',
+      readingProgress: 'Reading progress',
     },
     contact: {
       eyebrow: 'CONTACT',

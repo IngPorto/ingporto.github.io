@@ -8,6 +8,7 @@ import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
 import { codeToHtml } from 'shiki';
+import rehypeArticleHub, { type ArticleTocItem } from './rehype-article-hub';
 import type { Locale } from '@/data/site';
 
 export interface BlogPostMeta {
@@ -25,6 +26,11 @@ export interface BlogPostMeta {
 
 export interface BlogPost extends BlogPostMeta {
   html: string;
+  /**
+   * Sections listed in the article's "En este artículo:" block, for the sticky
+   * side rail. Empty when the article has no index or sets `toc: false`.
+   */
+  toc: ArticleTocItem[];
 }
 
 /** "2026-12-01" -> "1 dic 2026" / "Dec 1, 2026". Parsed as UTC so the day never shifts. */
@@ -71,7 +77,7 @@ function estimateReadingTime(text: string): number {
   return Math.max(3, Math.ceil(words / 210));
 }
 
-async function renderMarkdownWithShiki(markdown: string): Promise<string> {
+async function renderMarkdownWithShiki(markdown: string): Promise<{ html: string; toc: ArticleTocItem[] }> {
   // Replace fenced code blocks first with Shiki pre-rendered HTML blocks
   const codeBlocks: string[] = [];
   const tokenized = markdown.replace(/```(\w+)?\r?\n([\s\S]*?)```/g, (_, lang = 'text', code) => {
@@ -85,6 +91,7 @@ async function renderMarkdownWithShiki(markdown: string): Promise<string> {
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeSlug)
+    .use(rehypeArticleHub)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(tokenized);
 
@@ -107,7 +114,7 @@ async function renderMarkdownWithShiki(markdown: string): Promise<string> {
     html = html.replace(`<div data-shiki-slot="${i}"></div>`, highlighted);
   }
 
-  return html;
+  return { html, toc: (file.data.articleToc as ArticleTocItem[] | undefined) ?? [] };
 }
 
 export function getAllPostMeta(locale: Locale): BlogPostMeta[] {
@@ -153,7 +160,7 @@ export async function getPostBySlug(locale: Locale, slug: string): Promise<BlogP
 
   const raw = fs.readFileSync(target, 'utf8');
   const { data, content } = matter(raw);
-  const html = await renderMarkdownWithShiki(content);
+  const { html, toc } = await renderMarkdownWithShiki(content);
 
   return {
     slug,
@@ -166,5 +173,6 @@ export async function getPostBySlug(locale: Locale, slug: string): Promise<BlogP
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     ...(draft ? { draft: true } : {}),
     html,
+    toc: data.toc === false ? [] : toc,
   };
 }

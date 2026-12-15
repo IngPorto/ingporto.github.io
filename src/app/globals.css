@@ -238,3 +238,164 @@ body {
     color: #000000 !important;
   }
 }
+
+/* ---------- Article hub (src/lib/rehype-article-hub.ts) ----------
+   Two optional blocks an article can open with: "Antes de empezar" (a spec
+   sheet) and "En este artículo" (the index that works as the article's hub). */
+
+/* Headings clear the sticky navbar when reached from the index. */
+.zll-prose h2[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.zll-prose .article-brief {
+  margin: 2rem 0;
+  border: 1px solid #D6D1C7;
+  border-radius: 4px;
+  background-color: rgb(230 225 214 / 0.45);
+  padding: 1rem 1.25rem 0.5rem;
+}
+.zll-prose .article-brief__label,
+.zll-prose .article-toc__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #141413;
+}
+.zll-prose .article-brief__grid {
+  margin: 0.75rem 0 0;
+}
+.zll-prose .article-brief__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #D6D1C7;
+}
+@media (min-width: 640px) {
+  .zll-prose .article-brief__row {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+.zll-prose .article-brief dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #57534E;
+  padding-top: 0.15rem;
+}
+.zll-prose .article-brief dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.zll-prose .article-brief__full {
+  grid-column: 1 / -1;
+}
+
+.zll-prose .article-toc {
+  margin: 2rem 0 2.75rem;
+  border: 1px solid #141413;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+.zll-prose .article-toc__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #141413;
+  background-color: #141413;
+}
+.zll-prose .article-toc__head .article-toc__label {
+  color: #F4F1EA;
+}
+.zll-prose .article-toc__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #D6D1C7;
+  font-variant-numeric: tabular-nums;
+}
+.zll-prose .article-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.zll-prose .article-toc__list > li {
+  margin: 0;
+  border-top: 1px solid #D6D1C7;
+}
+.zll-prose .article-toc__list > li:first-child {
+  border-top: 0;
+}
+.zll-prose a.article-toc__link {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.8rem 1.25rem;
+  text-decoration: none;
+  color: #141413;
+  transition: background-color 120ms ease;
+}
+.zll-prose a.article-toc__link:hover,
+.zll-prose a.article-toc__link:focus-visible {
+  background-color: #F4F1EA;
+}
+.zll-prose a.article-toc__link:focus-visible {
+  outline: 2px solid #EA580C;
+  outline-offset: -2px;
+}
+.zll-prose .article-toc__num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #C2410C;
+  font-variant-numeric: tabular-nums;
+}
+.zll-prose .article-toc__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.zll-prose .article-toc__title {
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms ease;
+}
+.zll-prose a.article-toc__link:hover .article-toc__title {
+  text-decoration-color: #EA580C;
+}
+.zll-prose .article-toc__desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #57534E;
+}
+
+@media print {
+  .zll-prose .article-toc__head {
+    background-color: transparent;
+  }
+  .zll-prose .article-toc__head .article-toc__label,
+  .zll-prose .article-toc__meta {
+    color: #141413;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zll-prose a.article-toc__link,
+  .zll-prose .article-toc__title {
+    transition: none;
+  }
+}

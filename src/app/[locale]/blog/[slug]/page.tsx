@@ -6,6 +6,7 @@ import { UI_COPY, type Locale } from '@/data/site';
 import { formatPostDate, getAllPostMeta, getPostBySlug } from '@/lib/blog';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { ArticleRail } from '@/components/ArticleRail';
 
 export function generateStaticParams() {
   const locales: Locale[] = ['es', 'en'];
@@ -48,11 +49,18 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const copy = UI_COPY[typedLocale].blog;
+  // Articles with an "En este artículo:" index get a sticky side rail on wide screens.
+  const conIndice = post.toc.length >= 3;
 
   return (
     <div className="min-h-screen bg-cream text-carbon">
       <Navbar locale={typedLocale} activePath="blog" />
-      <main className="mx-auto max-w-[840px] px-4 py-12 sm:px-6 lg:py-20">
+      <main
+        className={`mx-auto px-4 py-12 sm:px-6 lg:py-20 ${
+          conIndice ? 'max-w-[840px] xl:grid xl:max-w-[1180px] xl:grid-cols-[minmax(0,792px)_240px] xl:justify-center xl:gap-x-16' : 'max-w-[840px]'
+        }`}
+      >
+        <div className="min-w-0">
         <Link
           href={`/${typedLocale}/blog`}
           className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-graphite transition-colors hover:text-carbon"
@@ -107,6 +115,13 @@ export default async function BlogPostPage({
           className="zll-prose mt-10"
           dangerouslySetInnerHTML={{ __html: post.html }}
         />
+        </div>
+        {conIndice && (
+          <ArticleRail
+            toc={post.toc}
+            labels={{ onThisPage: copy.onThisPage, backToIndex: copy.backToIndex, progress: copy.readingProgress }}
+          />
+        )}
       </main>
       <Footer locale={typedLocale} />
     </div>
