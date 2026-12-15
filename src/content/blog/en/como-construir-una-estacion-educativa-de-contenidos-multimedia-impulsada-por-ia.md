@@ -22,6 +22,7 @@ Back in 2022, at Talentum, I built the base networking and container stack for t
 - Assumes: basic Docker experience and familiarity with local networking (Wi-Fi, DHCP, DNS).
 - Tested with: Ollama 0.40.19, Nginx 1.27, and `gemma4:e2b` on CPU only, capped at 4 cores and 8 GB of RAM (2026-12-13).
 - Code: [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38).
+- Agent-guided replication: [replication skill](https://github.com/IngPorto/estacion-educativa-ia-offline/blob/main/.claude/skills/replicar-prueba/SKILL.md) (`/replicar-prueba` in Claude Code).
 
 **In this article:**
 
@@ -225,7 +226,7 @@ Skip this setup in three scenarios:
 
 **Data.** National figures come from Table 2 of [DANE's EDUC-2022 bulletin](https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2022.pdf): 35.3% of rural schools with ICT had internet, a conservative baseline excluding sites with no ICT assets. Department numbers come from Chart 8 of [Report 98 by LEE](https://www.javeriana.edu.co/recursosdb/5581483/11594517/INFORME98-Educacio%CC%81n-rural+LEE2024.pdf) (July 2024), whose text (69.4%) and chart (76.8%) conflict.
 
-**Code.** [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38) holds `compose.yaml`, `nginx.conf`, the benchmark script, and raw test logs.
+**Code.** [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38) holds `compose.yaml`, `nginx.conf`, the benchmark script, and raw test logs. If you rerun it with the [replication skill](https://github.com/IngPorto/estacion-educativa-ia-offline/blob/main/.claude/skills/replicar-prueba/SKILL.md) and share your report in an issue, it will sit next to mine so other teachers can compare hardware.
 
 **Conflicts of interest.** I worked at Talentum from 2021 to 2022 on Tumlab's first version, have no current ties to Talentum or Lenovo, and draw only on public information. The sales bot mentioned in the maker lab belongs to [Somos Kuenta](https://somoskuenta.com), a company I co-founded, and is unrelated to this station.
 

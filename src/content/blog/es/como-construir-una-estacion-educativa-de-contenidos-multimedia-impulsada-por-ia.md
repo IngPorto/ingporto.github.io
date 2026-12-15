@@ -22,6 +22,7 @@ En 2022 construí en Talentum la base técnica del **Tumlab**, una estación por
 - Se asume: experiencia básica con Docker y nociones de red local (Wi-Fi, DHCP y DNS).
 - Probado con: Ollama 0.40.19, Nginx 1.27 y `gemma4:e2b` solo en CPU, con límite de 4 núcleos y 8 GB de RAM (2026-12-13).
 - Código: [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38).
+- Réplica guiada por un agente de IA: [skill de réplica](https://github.com/IngPorto/estacion-educativa-ia-offline/blob/main/.claude/skills/replicar-prueba/SKILL.md) (`/replicar-prueba` en Claude Code).
 
 **En este artículo:**
 
@@ -225,7 +226,7 @@ Descarta este enfoque en tres casos claros:
 
 **Datos.** La cifra nacional viene de la Tabla 2 del [boletín EDUC-2022 del DANE](https://www.dane.gov.co/files/operaciones/EDUC/bol-EDUC-2022.pdf): solo 35,3 % de sedes rurales con TIC tenía internet, cifra conservadora al excluir sedes sin equipos. El detalle departamental sale de la Gráfica 8 del [Informe 98 del LEE](https://www.javeriana.edu.co/recursosdb/5581483/11594517/INFORME98-Educacio%CC%81n-rural+LEE2024.pdf) (julio de 2024), cuyo texto y gráfica discrepan (69,4 % vs. 76,8 %).
 
-**Código.** [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38) incluye `compose.yaml`, `nginx.conf`, el script de pruebas y las salidas originales.
+**Código.** [IngPorto/estacion-educativa-ia-offline@49f5c38](https://github.com/IngPorto/estacion-educativa-ia-offline/tree/49f5c38) incluye `compose.yaml`, `nginx.conf`, el script de pruebas y las salidas originales. Si repites la medición con el [skill de réplica](https://github.com/IngPorto/estacion-educativa-ia-offline/blob/main/.claude/skills/replicar-prueba/SKILL.md) y compartes tu informe en un issue, quedará junto al mío para que otros docentes comparen equipos.
 
 **Conflictos de interés.** Trabajé en Talentum entre 2021 y 2022 en la primera versión del Tumlab; ya no tengo vínculo con Talentum ni con Lenovo y me limito a información ya publicada. El bot comercial que menciono en el laboratorio maker pertenece a [Somos Kuenta](https://somoskuenta.com), empresa que cofundé y que no tiene relación con esta estación.
 
