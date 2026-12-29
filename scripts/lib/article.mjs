@@ -332,12 +332,17 @@ export function checkPair({ slug, es, en, root = process.cwd(), strict = false }
   const warnings = [];
   if (!SLUG_RE.test(slug)) errors.push(`${slug} → el slug debe ser minúsculas, números y guiones, sin tildes`);
   const results = {};
+  // `traduccionPendiente: true` in the frontmatter of the version that exists lets
+  // one language go out first: the missing one becomes a warning until it lands.
+  const pendiente = [es, en].some((e) => /^traduccionPendiente:\s*true\s*$/m.test(e?.raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ''));
   for (const [locale, entry] of [
     ['es', es],
     ['en', en],
   ]) {
     if (!entry) {
-      errors.push(`${slug} → falta la versión ${locale.toUpperCase()}`);
+      (pendiente ? warnings : errors).push(
+        `${slug} → falta la versión ${locale.toUpperCase()}${pendiente ? ' (traducción pendiente)' : ''}`,
+      );
       continue;
     }
     results[locale] = checkFile({ ...entry, locale, root, strict });
