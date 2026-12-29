@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 4 742 592" width="742" height="592" role="img">
+<style>text{font-family:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif}text.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57534E"/></marker><marker id="flecha-retorno" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker></defs>
+<rect x="24" y="4" width="742" height="592" fill="#F4F1EA"/>
+<rect x="430" y="20" width="320" height="230" rx="10" fill="#ECE7DC" stroke="#D6D1C7" stroke-width="1"/>
+<text x="442" y="36.5" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="600" fill="#57534E" letter-spacing="0.5">PERSONAS</text>
+<rect x="430" y="270" width="320" height="230" rx="10" fill="none" stroke="#57534E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="442" y="286.5" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="600" fill="#57534E" letter-spacing="0.5">AGENTES</text>
+<path d="M 140,516L 140,474" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 244,455L 456,455" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 590,406L 590,364" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 590,296L 590,224" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 590,156L 590,114" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 456,425L 244,425" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#flecha-retorno)"/>
+<path d="M 456,330L 244,330" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#flecha-retorno)"/>
+<path d="M 456,190L 244,190" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#flecha-retorno)"/>
+<path d="M 456,80L 244,80" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#flecha-retorno)"/>
+<rect x="460" y="50" width="260" height="60" rx="6" fill="#E6E1D6" stroke="#141413" stroke-width="2"/>
+<text x="590" y="71.2" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">CEO</text>
+<text x="590" y="90.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">decide y responde</text>
+<rect x="460" y="160" width="260" height="60" rx="6" fill="#E6E1D6" stroke="#141413" stroke-width="2"/>
+<text x="590" y="181.2" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Cargo asesor</text>
+<text x="590" y="200.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">estrategia o tecnología</text>
+<rect x="460" y="300" width="260" height="60" rx="6" fill="#F4F1EA" stroke="#57534E" stroke-width="1.5"/>
+<text x="590" y="321.2" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Agente que propone supuesto</text>
+<text x="590" y="340.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">marcado como tal</text>
+<rect x="460" y="410" width="260" height="60" rx="6" fill="#F4F1EA" stroke="#57534E" stroke-width="1.5"/>
+<text x="590" y="440" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Área responsable</text>
+<path d="M40,62 A100,12 0 0 1 240,62 V458 A100,12 0 0 1 40,458 Z" fill="#E6E1D6" stroke="#141413" stroke-width="1.5"/>
+<path d="M40,62 A100,12 0 0 0 240,62" fill="none" stroke="#141413" stroke-width="1.5"/>
+<text x="140" y="233.7" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Ontología</text>
+<text x="140" y="252.6" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">memoria común</text>
+<text x="140" y="270.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">qué se sabe</text>
+<text x="140" y="287.7" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">y quién lo avaló</text>
+<rect x="40" y="520" width="200" height="50" rx="6" fill="#F4F1EA" stroke="#57534E" stroke-width="1.5"/>
+<text x="140" y="545" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Agente con una duda</text>
+<rect x="290" y="530" width="460" height="50" rx="6" fill="none" stroke="none" stroke-width="0"/>
+<text x="520" y="546.2" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#57534E">Naranja punteado: la respuesta vuelve</text>
+<text x="520" y="565.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">▢ agente · ▣ persona</text>
+<rect x="147.4" y="485" width="105.1" height="20" rx="3" fill="#F4F1EA"/>
+<text x="200" y="495" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#57534E">consulta primero</text>
+<rect x="326.4" y="445" width="47.6" height="20" rx="3" fill="#F4F1EA"/>
+<text x="350" y="455" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#57534E">si falta</text>
+<rect x="291" y="70" width="118.2" height="20" rx="3" fill="#F4F1EA"/>
+<text x="350" y="80" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#B4440A">la respuesta vuelve</text>
+</svg>

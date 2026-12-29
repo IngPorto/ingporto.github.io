@@ -45,6 +45,12 @@ Ese corte deja un hueco cuando los agentes mueven la fábrica, porque el manual 
 
 El manual tampoco dice cómo se priorizan las intenciones ni quién fija las metas que deben servir, y las métricas de la guía se quedan en la entrega de software. Alguien tiene que fijar esas metas y responder por ellas.
 
+<figure role="group" aria-labelledby="fig-hilo-desde-la-meta-es">
+<a href="/images/organizacion-agentica-de-la-estrategia-a-produccion/hilo-desde-la-meta-es.svg"><img src="/images/organizacion-agentica-de-la-estrategia-a-produccion/hilo-desde-la-meta-es.svg" alt="Diagrama horizontal del camino de la meta a producción, dividido entre lo que cubre el manual y lo que agrega el modelo." width="872" height="378" loading="lazy" decoding="async" /></a>
+<figcaption id="fig-hilo-desde-la-meta-es"><strong>Diagrama de alcance: cuánto del camino cubre el manual.</strong> El manual empieza en la intención y su bucle regresa a ella; el modelo pone antes la meta y la iniciativa, y lleva la señal de producción de vuelta hasta la meta. Toca el diagrama para ampliarlo.</figcaption>
+<details><summary>Descripción</summary><p>Hay dos zonas lado a lado. En la izquierda, "Agrega el modelo", una caja de borde grueso con la meta que fija el CEO lleva a la iniciativa elegida, que también puede ser "no construyan". Una flecha rotulada "pasa a la intención" cruza a la zona derecha, "Cubre el manual", donde se suceden intent.md, marcado como el punto donde empieza el manual, Código y Producción. De Producción sale el bucle del manual, una línea gris punteada que corre por debajo de Código y sube a intent.md con el rótulo "métrica fuera de límites → nuevo intent.md". Bajo Producción, fuera de las zonas, una caja punteada, Señal, pregunta si la meta se movió. De ella sale una línea naranja que pasa por debajo de las dos zonas, rotulada "vuelve a la meta", y termina en la meta. Una leyenda al pie nombra los dos tipos de línea.</p></details>
+</figure>
+
 ## 2. La estrategia del CEO es el primer artefacto
 
 En mi modelo, antes de cualquier `intent.md` hay una fase de Estrategia, y su primer artefacto es la meta que fija el CEO. Llamo así al cargo de quien encabeza la organización de agentes: la administra, le da instrucciones, decide y responde ante la empresa. Puede ocuparlo la dirección o un encargado que asigne la empresa.
@@ -84,6 +90,12 @@ Si alguien pregunta por qué existe una pantalla, por ejemplo la que ordena la r
 
 El manual ya hace la vuelta corta, de Maintain a una intención nueva. Mi modelo añade dos retornos más arriba, a Exploración si aparece una necesidad nueva y a Estrategia si la meta no se mueve o deja de importar. Funciona como un lazo cibernético: un sistema que corrige su rumbo con la señal de su propia salida.
 
+<figure role="group" aria-labelledby="fig-fases-compuertas-retornos-es">
+<a href="/images/organizacion-agentica-de-la-estrategia-a-produccion/fases-compuertas-retornos-es.svg"><img src="/images/organizacion-agentica-de-la-estrategia-a-produccion/fases-compuertas-retornos-es.svg" alt="Diagrama vertical de cuatro fases, de Estrategia a Operación, con las etapas del manual dentro de las tres últimas y tres flechas de retorno." width="768" height="732" loading="lazy" decoding="async" /></a>
+<figcaption id="fig-fases-compuertas-retornos-es"><strong>Diagrama de fases: compuertas y retornos del modelo.</strong> El ciclo del manual se reparte en las tres fases de abajo; lo nuevo, en naranja, es la fase de arriba y los dos retornos que llegan más arriba que el del manual.</figcaption>
+<details><summary>Descripción</summary><p>De arriba abajo hay cuatro bandas, cada una con su pregunta. Estrategia, con borde naranja y una compuerta, no contiene ninguna etapa del manual y lleva la marca "antes del intent.md"; de ella baja una flecha rotulada "borrador de intent.md" hasta Exploración, que contiene Plan y Design y tres compuertas. Una flecha rotulada "intención y especificación aprobadas" baja a Construcción, con Build, Test y dos compuertas, y otra, rotulada "código y pruebas aprobados", baja a Operación, con Deploy, Maintain y dos compuertas más. Por la izquierda, una línea gris punteada sale de Maintain y regresa a Plan con el rótulo "manual: métrica fuera de límites → nuevo intent.md". Por la derecha, dos líneas naranjas continuas salen de Operación: la interior llega a Exploración con el rótulo "necesidad nueva" y la exterior sube hasta Estrategia con el rótulo "la meta no se mueve o deja de importar".</p></details>
+</figure>
+
 ## 4. Los agentes trabajan en áreas y responden desde una memoria común
 
 Que el hilo baje y vuelva depende de quién lo mueve. Mi metodología ya tenía un agente principal que coordinaba a los demás, y no bastó. Como no había áreas con autoridad propia ni una escalera para subir las dudas, todo lo que no era trivial volvía a mí.
@@ -97,6 +109,12 @@ El trabajo no siempre llega como un ticket. A veces llega en una frase dicha en 
 En la distribuidora, alguien comenta que la aplicación de los conductores no abre en carretera. El área de Operación averigua sola en qué rutas falla y la de Experiencia prepara un prototipo, pero ampliar el alcance para que funcione sin cobertura vuelve a esa persona como decisión.
 
 Los agentes consultan primero la ontología, la memoria común, que guarda qué se sabe y quién lo avaló. Lo que falta ahí sube por una escalera: el área responsable, un agente que propone un supuesto y lo marca como tal, el cargo asesor y el CEO. La respuesta vuelve a la ontología, para que la misma pregunta no llegue dos veces a una persona.
+
+<figure role="group" aria-labelledby="fig-escalera-de-dudas-es">
+<a href="/images/organizacion-agentica-de-la-estrategia-a-produccion/escalera-de-dudas-es.svg"><img src="/images/organizacion-agentica-de-la-estrategia-a-produccion/escalera-de-dudas-es.svg" alt="Diagrama de la escalera que sigue la duda de un agente, de la ontología al CEO, con retornos a la ontología." width="742" height="592" loading="lazy" decoding="async" /></a>
+<figcaption id="fig-escalera-de-dudas-es"><strong>Diagrama de escalamiento: el camino de una duda, del agente al CEO.</strong> Una pregunta llega a una persona solo si la ontología, el área y un supuesto marcado no bastaron, y su respuesta queda guardada para la próxima vez.</figcaption>
+<details><summary>Descripción</summary><p>Abajo a la izquierda, un agente con una duda consulta primero la ontología, un cilindro alto que guarda la memoria común: qué se sabe y quién lo avaló. Si la respuesta falta, una flecha rotulada "si falta" la lleva a la columna derecha, que se lee de abajo arriba. En la zona de agentes, de borde punteado, están el área responsable y, encima, el agente que propone un supuesto marcado como tal. En la zona de personas siguen el cargo asesor de estrategia o tecnología y, en lo más alto, el CEO, que decide y responde. De cada peldaño sale hacia la izquierda una línea naranja punteada que regresa a la ontología; la de arriba lleva el rótulo "la respuesta vuelve".</p></details>
+</figure>
 
 ## 5. Las personas deciden donde el riesgo lo exige
 
@@ -130,11 +148,17 @@ La autonomía se gana con entregas verificadas y se pierde sola. Igual que la gu
 
 Los niveles responden a algo que muestran los datos del propio fabricante sobre [el modo automático de Claude Code](https://claude.com/blog/auto-mode-default-in-claude-code): pedir permiso para todo protege menos de lo que parece. Las personas bloqueaban cerca del 17 % de los comandos peligrosos al empezar, y solo el 5 % tras ver 50 avisos o más. Además, rechazaban solo el 3 % de los permisos sueltos, frente al 39 % de los planes. Con esos números, aplico una regla: **pedir menos decisiones y pedirlas sobre el plan**.
 
-Cuando una decisión sí necesita a una persona, debería llegarle como una tarjeta en lugar de un texto por leer. En la distribuidora, la tarjeta sobre la aplicación de los conductores preguntaría: "¿ampliamos el alcance para que funcione sin cobertura?". Debajo mostraría su impacto, las opciones con su costo, cómo se deshace y qué pasa si nadie responde.
+Cuando una decisión sí necesita a una persona, debería llegarle como una tarjeta. En la distribuidora, la tarjeta sobre la aplicación de los conductores preguntaría: "¿ampliamos el alcance para que funcione sin cobertura?". Debajo mostraría su impacto, las opciones con su costo, cómo se deshace y qué pasa si nadie responde.
 
 El chat por el que hoy llegan las decisiones no confirma que el aviso llegó. El validador de mi metodología exige un aprobador en cada compuerta y rechaza los 41 errores conocidos que le introduce una prueba. Aun así, no puede saber quién escribió un "ok, sigue" a nombre de una persona.
 
 Mientras el canal no lo confirme, el plazo del veto no empieza a correr y el código sigue esperando a una persona. Dejar pasar código por silencio es la objeción más obvia al modelo, aunque no la única.
+
+<figure role="group" aria-labelledby="fig-chat-frente-a-tarjeta">
+<img src="/images/organizacion-agentica-de-la-estrategia-a-produccion/chat-frente-a-tarjeta.webp" alt="Ilustración en dos partes: un chat largo que termina en un pulgar arriba anónimo y una tarjeta de decisión hecha con íconos." width="1344" height="756" loading="lazy" decoding="async" />
+<figcaption id="fig-chat-frente-a-tarjeta"><strong>Ilustración: del chat a la tarjeta de decisión.</strong> Un pulgar arriba en un chat no dice quién lo dio; la tarjeta reúne de un vistazo lo necesario para decidir. Imagen generada con Nano Banana (Gemini) mediante Antigravity.</figcaption>
+<details><summary>Descripción</summary><p>A la izquierda, en grises, la pantalla de un teléfono con un chat de una docena de burbujas llenas de garabatos, sin letras. Abajo, una burbuja pequeña con un pulgar arriba y, a su lado, un círculo con un signo de interrogación en lugar del remitente. A la derecha, una tarjeta color arena: arriba, una furgoneta en una carretera rural junto a un ícono de cobertura tachado en naranja; debajo, un gran signo de interrogación; luego, tres opciones con pilas de monedas de altura creciente, la del centro con borde naranja. Al pie, tres íconos: unas barras para el impacto, una flecha circular de deshacer y un reloj de arena para lo que pasa si nadie responde.</p></details>
+</figure>
 
 ## 7. Las objeciones más fuertes
 
@@ -169,4 +193,4 @@ El modelo sobra cuando un producto ya hecho o una regla simple resuelven el prob
 
 **Conflicto de interés.** Estoy validando este modelo como un servicio junto con otras personas.
 
-*Las opiniones son personales y no representan a mi empleador.* Borrador asistido por Claude Opus 5.5, diciembre de 2026; contenido, datos y conclusiones revisados por el autor.
+*Las opiniones son personales y no representan a mi empleador.* Borrador asistido por Claude Opus 5.5 en diciembre de 2026; la ilustración se generó con Nano Banana (Gemini) mediante Antigravity y los diagramas se hicieron con React Flow. Contenido, datos y conclusiones revisados por el autor.
