@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17.9 4 743.1 732" width="743" height="732" role="img">
+<style>text{font-family:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif}text.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style>
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57534E"/></marker><marker id="flecha-retorno" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker></defs>
+<rect x="17.9" y="4" width="743.1" height="732" fill="#F4F1EA"/>
+<rect x="90" y="20" width="580" height="90" rx="10" fill="#F4F1EA" stroke="#EA580C" stroke-width="2"/>
+<text x="106" y="39.1" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Strategy</text>
+<text x="106" y="59.8" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">What are we trying to win?</text>
+<text x="654" y="39.1" text-anchor="end" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">◆ 1</text>
+<rect x="90" y="170" width="580" height="110" rx="10" fill="#F4F1EA" stroke="#141413" stroke-width="1.5"/>
+<text x="106" y="189.1" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Exploration</text>
+<text x="106" y="209.8" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">Is this what's needed?</text>
+<text x="654" y="189.1" text-anchor="end" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">◆◆◆ 3</text>
+<rect x="90" y="340" width="580" height="110" rx="10" fill="#F4F1EA" stroke="#141413" stroke-width="1.5"/>
+<text x="106" y="359.1" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Construction</text>
+<text x="106" y="379.8" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">Is it built right?</text>
+<text x="654" y="359.1" text-anchor="end" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">◆◆ 2</text>
+<rect x="90" y="510" width="580" height="110" rx="10" fill="#F4F1EA" stroke="#141413" stroke-width="1.5"/>
+<text x="106" y="529.1" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">Operations</text>
+<text x="106" y="549.8" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">Does it work and move the goal?</text>
+<text x="654" y="529.1" text-anchor="end" dominant-baseline="central" font-size="15" font-weight="600" fill="#141413">◆◆ 2</text>
+<path d="M 300,114L 300,166" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 300,284L 300,336" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M 300,454L 300,506" fill="none" stroke="#57534E" stroke-width="1.6" marker-end="url(#flecha)"/>
+<path d="M263.5,612 L263.5,632 Q263.5,642 253.5,642 L60,642 Q50,642 50,632 L50,262 Q50,252 60,252 L102,252" fill="none" stroke="#57534E" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#flecha)"/>
+<path d="M674,545 L695,545 Q705,545 705,535 L705,235 Q705,225 695,225 L674,225" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#flecha-retorno)"/>
+<path d="M674,590 L735,590 Q745,590 745,580 L745,75 Q745,65 735,65 L674,65" fill="none" stroke="#EA580C" stroke-width="2" marker-end="url(#flecha-retorno)"/>
+<rect x="106" y="76" width="170" height="26" rx="6" fill="#F4F1EA" stroke="#EA580C" stroke-width="1.5"/>
+<text x="191" y="89" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#B4440A">before intent.md</text>
+<rect x="106" y="236" width="95" height="32" rx="6" fill="#E6E1D6" stroke="#57534E" stroke-width="1"/>
+<text x="153.5" y="252" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#141413" class="mono">Plan</text>
+<rect x="216" y="236" width="95" height="32" rx="6" fill="#E6E1D6" stroke="#57534E" stroke-width="1"/>
+<text x="263.5" y="252" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#141413" class="mono">Design</text>
+<rect x="106" y="406" width="95" height="32" rx="6" fill="#E6E1D6" stroke="#57534E" stroke-width="1"/>
+<text x="153.5" y="422" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#141413" class="mono">Build</text>
+<rect x="216" y="406" width="95" height="32" rx="6" fill="#E6E1D6" stroke="#57534E" stroke-width="1"/>
+<text x="263.5" y="422" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#141413" class="mono">Test</text>
+<rect x="106" y="576" width="95" height="32" rx="6" fill="#E6E1D6" stroke="#57534E" stroke-width="1"/>
+<text x="153.5" y="592" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#141413" class="mono">Deploy</text>
+<rect x="216" y="576" width="95" height="32" rx="6" fill="#E6E1D6" stroke="#57534E" stroke-width="1"/>
+<text x="263.5" y="592" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#141413" class="mono">Maintain</text>
+<rect x="90" y="676" width="580" height="44" rx="6" fill="none" stroke="none" stroke-width="0"/>
+<text x="380" y="689.2" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="600" fill="#57534E">Solid orange: what the model adds</text>
+<text x="380" y="708.1" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#57534E">Dashed gray: already in the playbook · ◆ gate</text>
+<rect x="314.8" y="130" width="94.3" height="20" rx="3" fill="#F4F1EA"/>
+<text x="362" y="140" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#57534E">draft intent.md</text>
+<rect x="312" y="300" width="152" height="20" rx="3" fill="#F4F1EA"/>
+<text x="388" y="310" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#57534E">intent and spec approved</text>
+<rect x="310.2" y="470" width="147.6" height="20" rx="3" fill="#F4F1EA"/>
+<text x="384" y="480" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#57534E">code and tests approved</text>
+<rect x="33.9" y="646" width="282.2" height="20" rx="3" fill="#F4F1EA"/>
+<text x="175" y="656" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#57534E">playbook: metric outside limits → new intent.md</text>
+<rect x="631.7" y="300" width="64.5" height="20" rx="3" fill="#F4F1EA"/>
+<text x="664" y="310" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#B4440A">new need</text>
+<rect x="519.3" y="130" width="218.7" height="20" rx="3" fill="#F4F1EA"/>
+<text x="628" y="140" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#B4440A">goal doesn't move or stops mattering</text>
+</svg>

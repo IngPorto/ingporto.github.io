@@ -1,7 +1,6 @@
 ---
 title: "Una organización de agentes empieza antes del intent.md: en la estrategia de su CEO"
 date: "2026-12-29"
-traduccionPendiente: true
 category: "OPINIÓN"
 summary: "El manual de Anthropic para desarrollar software con agentes empieza cuando ya existe una intención. Propongo un modelo que arranca antes, en la meta que fija el CEO, y la lleva hasta el código en producción. Desde ahí vuelve con señales, y donde el riesgo lo exige, decide una persona."
 tags:
