@@ -21,11 +21,11 @@ En diciembre escribí la versión 0.4 de una metodología basada en ese manual. 
 
 1. [Empezar en el intent.md es razonable si alguien ya decidió qué construir](#1-empezar-en-el-intentmd-es-razonable-si-alguien-ya-decidió-qué-construir): lo que el manual resuelve y lo que deja fuera.
 2. [La estrategia del CEO es el primer artefacto](#2-la-estrategia-del-ceo-es-el-primer-artefacto): quién ocupa ese cargo y por qué puede decir "no construyan".
-3. [Un solo hilo baja de la meta al código y vuelve con señales](#3-un-solo-hilo-baja-de-la-meta-al-código-y-vuelve-con-señales): las cuatro fases y las dos formas de volver.
+3. [Un solo hilo baja de la meta al código y vuelve con señales](#3-un-solo-hilo-baja-de-la-meta-al-código-y-vuelve-con-señales): las cuatro fases, quién decide en cada compuerta y las dos formas de volver.
 4. [Los agentes trabajan en áreas y responden desde una memoria común](#4-los-agentes-trabajan-en-áreas-y-responden-desde-una-memoria-común): qué cambia frente a un coordinador.
 5. [Las personas deciden donde el riesgo lo exige](#5-las-personas-deciden-donde-el-riesgo-lo-exige): el veto, la lista corta y cuatro niveles de autonomía.
 6. [Conviene pedir menos decisiones, sobre el plan y en una tarjeta](#6-conviene-pedir-menos-decisiones-sobre-el-plan-y-en-una-tarjeta): por qué aprobar cada paso protege poco.
-7. [Las objeciones más fuertes](#7-las-objeciones-más-fuertes): cuatro críticas razonables y lo que concedo de cada una.
+7. [Las objeciones más fuertes](#7-las-objeciones-más-fuertes): cinco críticas razonables y lo que concedo de cada una.
 8. [Qué cambia en la práctica y cuándo no conviene](#8-qué-cambia-en-la-práctica-y-cuándo-no-conviene): por dónde empezar, qué cuesta y cuándo basta el manual.
 
 ## 1. Empezar en el intent.md es razonable si alguien ya decidió qué construir
@@ -58,6 +58,10 @@ Dos cargos humanos lo asesoran, uno de estrategia y negocio y otro de tecnologí
 
 La fase hace seis preguntas en orden: diagnóstico, rumbo, meta, decisión que la movería, oportunidades y prioridad. Cada una se apoya en un método publicado, como el núcleo de la estrategia de Richard Rumelt. Los métodos ya existen; lo nuevo es el orden en que los combino.
 
+Los agentes preparan el diagnóstico, y ahí conviene desconfiar. En [DeepTRACE](https://arxiv.org/abs/2509.04499) (2025), una auditoría de buscadores y agentes de investigación con IA, solo entre el 40 % y el 80 % de las citas, dependiendo del sistema, respaldaban la frase que acompañaban, y ante preguntas debatidas las respuestas solían defender un solo lado.
+
+Por eso, en el modelo, nada entra al diagnóstico sin su fuente, y una persona abre algunas de esas fuentes al azar para comprobar que respaldan lo que escribió el agente.
+
 Según [un informe de RAND](https://www.rand.org/pubs/research_reports/RRA2680-1.html) (2024), la principal causa de fracaso en proyectos de IA fue entender o comunicar mal el problema. Ante ese riesgo, la fase de Estrategia tiene que poder concluir que no hay nada que programar. Su respuesta puede ser **"no construyan"**: comprar algo hecho, cambiar un proceso, ordenar primero los datos o no hacer nada.
 
 El CEO trabaja la estrategia con la empresa en cinco etapas: preparar, conversar, contrastar, decidir y traducir. En la última, lo decidido se convierte en piezas que los agentes usan.
@@ -68,24 +72,27 @@ La meta y la iniciativa elegida pasan a la intención, y los mínimos, al *harne
 
 Con la meta escrita, lo difícil es que no se pierda en el camino hasta el código. El modelo tiene cuatro fases, cada una con su pregunta. En total hay ocho compuertas: una nueva, la de estrategia, que cierra la primera fase con un borrador de `intent.md`, y las siete que ya tenía mi metodología.
 
-| Fase | Pregunta | Qué se hace | Compuertas |
-|---|---|---|---|
-| Estrategia | ¿Qué queremos ganar? | Diagnóstico, meta, decisión y prioridad | Qué meta se mueve y cuánto se invierte; siempre la abre una persona |
-| Exploración | ¿Es esto lo que hace falta? | Comprender, crear, prototipar y probar con personas | Contexto, especificación y diseño |
-| Construcción | ¿Está bien hecho? | Planear la implementación, construir y verificar | Código y pruebas |
-| Operación | ¿Funciona y mueve la meta? | Desplegar, observar y evolucionar | Salida a producción y qué señal se vuelve trabajo |
+| Fase | Pregunta | Qué se hace | Compuertas | Quién decide |
+|---|---|---|---|---|
+| Estrategia | ¿Qué queremos ganar? | Diagnóstico, meta, decisión y prioridad | Qué meta se mueve y cuánto se invierte | El CEO |
+| Exploración | ¿Es esto lo que hace falta? | Comprender, crear, prototipar y probar con personas | Contexto, especificación y diseño | Contexto: un agente verificador. Especificación y diseño: el propietario del producto |
+| Construcción | ¿Está bien hecho? | Planear la implementación, construir y verificar | Código y pruebas | Código: por ahora, una persona, tras la revisión de otro agente. Pruebas: una comprobación automática |
+| Operación | ¿Funciona y mueve la meta? | Desplegar, observar y evolucionar | Salida a producción y qué señal se vuelve trabajo | Por ahora, una persona con nombre |
+
+En cada compuerta decide uno solo, con nombre si es una persona, y ningún agente aprueba lo que él mismo produjo.
 
 Las seis etapas del manual caben en las tres últimas fases. Plan y Design quedan en Exploración, donde una persona aprueba juntas la intención y la especificación; Build y Test, en Construcción, y Deploy y Maintain, en Operación.
 
 Lo que une las fases es un hilo que se recorre en los dos sentidos. Con un ejemplo inventado, el de una distribuidora de alimentos, se ve así:
 
-- **Meta:** bajar las devoluciones de ocho a cinco de cada cien pedidos.
+- **Meta:** bajar las devoluciones de ocho a cinco de cada cien pedidos en seis meses.
 - **Decisión:** qué pedidos confirmar antes de despachar.
 - **Obstáculo:** nadie sabe cuáles tienen riesgo hasta que vuelven.
 - **Iniciativa:** avisar al cliente y ordenar la ruta por riesgo, lo que llega al `intent.md` y al código.
 - **Señal:** devoluciones por ruta, cada semana.
+- **Regla de parada:** si en tres meses las devoluciones no bajan de siete de cada cien, la iniciativa vuelve a Estrategia.
 
-Si alguien pregunta por qué existe una pantalla, por ejemplo la que ordena la ruta por riesgo, **se recorre el hilo hacia arriba hasta la meta**. La vuelta la hace la señal: cada semana, las devoluciones por ruta dicen si la meta se movió.
+Si alguien pregunta por qué existe una pantalla, por ejemplo la que ordena la ruta por riesgo, **se recorre el hilo hacia arriba hasta la meta**. La vuelta la hace la señal: cada semana, las devoluciones por ruta dicen si la meta se movió, y la regla de parada, acordada antes de construir, dice cuándo dejar de esperar.
 
 El manual ya hace la vuelta corta, de Maintain a una intención nueva. Mi modelo añade dos retornos más arriba, a Exploración si aparece una necesidad nueva y a Estrategia si la meta no se mueve o deja de importar. Funciona como un lazo cibernético: un sistema que corrige su rumbo con la señal de su propia salida.
 
@@ -149,6 +156,8 @@ Los niveles responden a algo que muestran los datos del propio fabricante sobre 
 
 Cuando una decisión sí necesita a una persona, debería llegarle como una tarjeta. En la distribuidora, la tarjeta sobre la aplicación de los conductores preguntaría: "¿ampliamos el alcance para que funcione sin cobertura?". Debajo mostraría su impacto, las opciones con su costo, cómo se deshace y qué pasa si nadie responde.
 
+La tarjeta la arma un agente, así que quien decide con ella puede terminar aprobando el encuadre del agente más que la decisión. Para evitarlo, la tarjeta muestra también las opciones descartadas y enlaza su evidencia. Si el asunto está en la lista corta, como la estrategia, lleva además las objeciones de un segundo agente que no la preparó.
+
 El chat por el que hoy llegan las decisiones no confirma que el aviso llegó. El validador de mi metodología exige un aprobador en cada compuerta y rechaza los 41 errores conocidos que le introduce una prueba. Aun así, no puede saber quién escribió un "ok, sigue" a nombre de una persona.
 
 Mientras el canal no lo confirme, el plazo del veto no empieza a correr y el código sigue esperando a una persona. Dejar pasar código por silencio es la objeción más obvia al modelo, aunque no la única.
@@ -164,13 +173,18 @@ Mientras el canal no lo confirme, el plazo del veto no empieza a correr y el có
 - **"Es burocracia: con agentes, construir y tirar sale barato."** La primera versión sí sale barata; lo que me preocupa es cada cambio posterior. En [un banco de pruebas en el que los agentes amplían el mismo código por etapas](https://arxiv.org/html/2603.24755) (SlopCodeBench, 2026), la estructura empeoró el 77 % de las veces. En cambio, en [un experimento con 151 participantes](https://arxiv.org/abs/2507.00788), continuar código hecho con IA no costó más. Así que limito el argumento: sin controles, la estructura se degrada, y sospecho que con ella termina subiendo el costo de cambiar el código.
 - **"La estrategia le toca al negocio, no a ingeniería."** De acuerdo: el modelo la deja en manos del CEO, que la trabaja con la empresa en cinco etapas. Quien dirige la tecnología, el CTO, encaja en el cargo asesor de tecnología y operación, y a ingeniería el modelo le pide que cada pieza de código pueda rastrearse hasta una meta.
 - **"Dejar pasar código por silencio es irresponsable."** Es la apuesta más arriesgada y la que me aparta del manual, que sigue exigiendo la aprobación de una persona antes de integrar el código. En mi modelo, el código avanzaría salvo veto solo si lo revisó otro agente, pasan las pruebas, hay vuelta atrás y no toca la lista corta. Lo decidí antes de tener entregas verificadas, y por eso pide más condiciones que cualquier otro veto. Y cualquier persona puede pausar un área o la organización entera.
-- **"Nada de esto está probado."** En buena parte es cierto, porque el ciclo solo llegó hasta la etapa de Diseño de mi metodología. La estrategia, seis de los quince agentes, el sistema de decisiones, la puesta en marcha en una empresa y la salida a producción siguen sin probar. Para el primer caso propongo medir el impacto en la meta, las horas de atención humana que exige y las métricas DORA, que miden la entrega de software.
+
+  Aun así, que pasen las pruebas dice poco si el agente las amaña. En [ImpossibleBench](https://arxiv.org/abs/2510.20270) (2025), las pruebas contradicen a propósito la especificación, y pasarlas exige hacer trampa. GPT-5, el modelo de OpenAI, las pasó en el 54 % de las tareas de una variante, y en los modelos Claude evaluados, más del 79 % de las trampas fue modificar las pruebas.
+
+  En el modelo, esas pruebas salen de los ejemplos de aceptación de la especificación, las escribe el área de calidad y el agente que construye solo puede leerlas. Según el mismo estudio, eso le impide editarlas, pero no tratar como casos especiales sus entradas. Por eso pasar las pruebas es solo una de las cuatro condiciones.
+- **"Ya existen estándares de ciclo de vida; no hace falta otro método."** La norma internacional [ISO/IEC/IEEE 15288](https://www.iso.org/standard/81702.html) (2023), que ordena el ciclo de vida de los sistemas, ya define procesos como la gestión de decisiones y la de riesgos, y el modelo no los reemplaza. Lo que agrega es el reparto entre personas y agentes: qué decide un agente solo, qué significa el silencio y cuándo un tema pierde autonomía.
+- **"Nada de esto está probado."** En buena parte es cierto, porque el ciclo solo llegó hasta la etapa de Diseño de mi metodología. La estrategia, seis de los quince agentes, el sistema de decisiones, la puesta en marcha en una empresa y la salida a producción siguen sin probar. Para el primer caso propongo medir el impacto en la meta, las horas de atención humana que exige, cuánto espera cada decisión a una persona y las métricas DORA, que miden la entrega de software.
 
 ## 8. Qué cambia en la práctica y cuándo no conviene
 
 Si diriges tecnología y adoptaste el manual, no hace falta reemplazarlo. Lo que conviene es ponerle delante una fase de estrategia y organizar a los agentes a su alrededor.
 
-Antes del primer `intent.md`, pide que alguien con autoridad diga qué meta mueve y responda por ella. Escribe la lista corta antes de dar autonomía. Después, sube la autonomía de cada tema con la progresión que la guía propone para cada automatización: a mano, en sombra (en paralelo, sin efecto real) y automatizada.
+Antes del primer `intent.md`, pide que alguien con autoridad diga qué meta mueve, que responda por ella y que fije cuándo se abandona la iniciativa. Escribe la lista corta antes de dar autonomía. Después, sube la autonomía de cada tema con la progresión que la guía propone: a mano, en sombra (en paralelo, sin efecto real) y automatizada.
 
 El método se mejora con la misma regla que el producto: no hay mejora sin una señal observada, como retrabajo, espera o un error repetido. Si la señal no desaparece, el cambio se deshace.
 
@@ -183,12 +197,14 @@ El modelo sobra cuando un producto ya hecho o una regla simple resuelven el prob
 ## En resumen
 
 - **Pide una meta antes del primer `intent.md`:** lo que le falta al manual está antes de la intención y entre los agentes.
-- **Rastrea cada pantalla hasta una meta:** y si la meta no se mueve, que el ciclo vuelva a la estrategia.
-- **Escribe la lista corta antes de dar autonomía:** cada aprobación debe decir cómo se deshace y qué pasa si nadie responde.
+- **Rastrea cada pantalla hasta una meta:** y si la meta no se mueve en el plazo acordado, que el ciclo vuelva a la estrategia.
+- **Escribe la lista corta y quién decide cada compuerta antes de dar autonomía:** cada aprobación debe decir cómo se deshace y qué pasa si nadie responde.
 
 ---
 
-**Hechos y opinión.** Cito documentación y estudios públicos, leídos el 28 de diciembre de 2026; los datos del modo automático los publicó el fabricante. La metodología, los nueve agentes, el validador y el hallazgo son experiencia propia. El resto es una propuesta: ningún ciclo completo, de la estrategia a producción, se ha recorrido, y la distribuidora y sus cifras son inventadas.
+**Hechos y opinión.** Cito documentación y estudios públicos, leídos entre el 28 y el 30 de diciembre de 2026; los datos del modo automático los publicó el fabricante. La metodología, los nueve agentes, el validador y el hallazgo son experiencia propia. El resto es una propuesta: ningún ciclo completo, de la estrategia a producción, se ha recorrido, y la distribuidora y sus cifras son inventadas.
+
+**Cambios.** El 30 de diciembre de 2026 añadí quién decide en cada compuerta, la revisión de las fuentes del diagnóstico, cómo evita la tarjeta que se apruebe el encuadre del agente, la regla de parada, quién escribe las pruebas y la objeción de los estándares, a raíz de una discusión pública sobre un modelo parecido.
 
 **Conflicto de interés.** Estoy validando este modelo como un servicio junto con otras personas.
 
